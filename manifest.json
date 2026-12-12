@@ -1,0 +1,19 @@
+{
+  "name": "POTUS - The Forbidden Party Ritual",
+  "short_name": "POTUS",
+  "description": "A dark and mysterious party game.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#080808",
+  "theme_color": "#080808",
+  "icons": [
+    {
+      "src": "./file_00000000aa40820ea8b55a38f2980a2a.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}
