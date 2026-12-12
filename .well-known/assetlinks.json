@@ -1,0 +1,8 @@
+[{
+"relation": ["delegate_permission/common.handle_all_urls"],
+"target": {
+"namespace": "android_app",
+"package_name": "io.github.carelsereduwaan6_ux.twa",
+"sha256_cert_fingerprints": ["41:FA:CE:61:CD:A0:D4:CF:4A:3F:18:4B:84:5D:CC:CD:AD:EC:D8:44:C4:A9:17:AE:DA:97:AE:C2:C2:B2:E8:F2"]
+}
+}]
