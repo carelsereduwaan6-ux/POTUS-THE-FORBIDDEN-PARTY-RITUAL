@@ -1,0 +1,384 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#100e10">
+<title>POTUS - The Forbidden Party Ritual</title>
+
+<style>
+* { box-sizing:border-box; }
+
+body {
+  margin:0;
+  padding:20px 14px 40px;
+  background:
+    radial-gradient(ellipse at top, #29202d 0%, #100e10 48%, #080809 100%);
+  color:#c4b9a6;
+  font-family:Georgia,serif;
+  text-align:center;
+  min-height:100vh;
+}
+
+.container { max-width:520px; margin:auto; }
+
+header {
+  border:1px solid #514333;
+  padding:25px 12px;
+  margin-bottom:20px;
+  background:rgba(10,9,10,.85);
+  box-shadow:0 0 25px #000;
+}
+
+.symbol { color:#79617f; font-size:35px; }
+
+h1 {
+  color:#a58b63;
+  font-size:43px;
+  letter-spacing:7px;
+  margin:8px 0;
+  text-shadow:2px 2px 5px #000;
+}
+
+.subtitle {
+  color:#78677d;
+  letter-spacing:3px;
+  font-size:11px;
+}
+
+h2 {
+  color:#a58b63;
+  font-size:19px;
+  font-weight:normal;
+  letter-spacing:2px;
+}
+
+.panel {
+  background:rgba(17,15,17,.94);
+  border:1px solid #463b32;
+  padding:18px;
+  margin:16px 0;
+  box-shadow:0 5px 18px #000;
+}
+
+input, select {
+  width:100%;
+  padding:13px;
+  margin:7px 0;
+  background:#171417;
+  color:#d0c4b0;
+  border:1px solid #63513e;
+  font-family:Georgia,serif;
+  font-size:16px;
+}
+
+button {
+  background:#302733;
+  color:#c5ad85;
+  border:1px solid #796344;
+  padding:13px 16px;
+  margin:6px 3px;
+  font-family:Georgia,serif;
+  font-size:14px;
+  letter-spacing:1px;
+  cursor:pointer;
+}
+
+button:active { background:#514054; }
+
+button.primary {
+  width:100%;
+  background:#40303f;
+  border-color:#92745a;
+  font-size:17px;
+  padding:16px;
+  margin-top:12px;
+}
+
+button.danger {
+  color:#bd8888;
+  border-color:#694444;
+}
+
+.player {
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding:9px;
+  border-bottom:1px solid #332b2b;
+  text-align:left;
+}
+
+.player button { padding:5px 9px; }
+
+#result {
+  display:none;
+  padding:22px 14px;
+  margin-top:15px;
+  border:1px solid #80664a;
+  background:#171219;
+}
+
+#result h2 { color:#b59a70; }
+
+#challenge {
+  color:#e0d4c2;
+  font-size:21px;
+  line-height:1.5;
+}
+
+.small {
+  color:#80766c;
+  font-size:12px;
+  line-height:1.6;
+}
+
+footer {
+  color:#665b55;
+  font-size:11px;
+  margin-top:25px;
+  letter-spacing:2px;
+}
+</style>
+</head>
+
+<body>
+<div class="container">
+
+<header>
+  <div class="symbol">☽ ✦ ☾</div>
+  <h1>POTUS</h1>
+  <div class="subtitle">THE FORBIDDEN PARTY RITUAL</div>
+  <p class="small">Truth • Dares • Secrets • Temptation</p>
+</header>
+
+<section class="panel">
+  <h2>Ⅰ. SUMMON YOUR PLAYERS</h2>
+  <input id="playerName" placeholder="Enter a player's name">
+  <button class="primary" onclick="addPlayer()">＋ ADD PLAYER</button>
+  <div id="players">
+    <p class="small">No players have entered the ritual.</p>
+  </div>
+</section>
+
+<section class="panel">
+  <h2>Ⅱ. CHOOSE YOUR REALM</h2>
+  <select id="mode">
+    <option value="Luxury">Luxury</option>
+    <option value="Street">Street</option>
+    <option value="Savage">Savage</option>
+    <option value="Couples">Couples</option>
+    <option value="Adult Humour">Adult Humour</option>
+  </select>
+  <p class="small">Each realm has its own secrets and challenges.</p>
+</section>
+
+<section class="panel">
+  <h2>Ⅲ. THE RITUAL BEGINS</h2>
+  <p class="small">Choose your fate. The game will select a player at random.</p>
+  <button class="primary" onclick="play('Truth')">✦ REVEAL A TRUTH</button>
+  <button class="primary" onclick="play('Dare')">☠ ACCEPT A DARE</button>
+  <button class="primary" onclick="play('Random')">☽ LET FATE DECIDE ☾</button>
+
+  <div id="result">
+    <p class="subtitle">THE CHOSEN PLAYER</p>
+    <h2 id="chosen"></h2>
+    <p class="subtitle" id="type"></p>
+    <p id="challenge"></p>
+    <button onclick="play('Random')">ANOTHER FATE</button>
+    <button class="danger" onclick="punishment()">PUNISHMENT CHAMBER</button>
+  </div>
+</section>
+
+<section class="panel">
+  <h2>Ⅳ. THE LAWS OF POTUS</h2>
+  <p class="small">
+    1. Add everyone before beginning.<br><br>
+    2. The game chooses players randomly.<br><br>
+    3. Players may choose Truth or Dare.<br><br>
+    4. Refusing a challenge means drawing a harmless punishment.<br><br>
+    5. No challenge may involve danger, humiliation, or unwanted contact.<br><br>
+    6. Drinking is optional. Water or a soft drink can always be used instead.<br><br>
+    7. Anyone may pass or leave the game at any time.
+  </p>
+</section>
+
+<footer>✦ ENTER THE RITUAL AT YOUR OWN RISK ✦</footer>
+</div>
+
+<script>
+let players = [];
+
+const challenges = {
+  "Luxury": {
+    Truth: [
+      "What is your most expensive taste?",
+      "Have you ever pretended to be richer than you are?",
+      "What is your biggest guilty pleasure?"
+    ],
+    Dare: [
+      "Give everyone your most royal introduction.",
+      "Speak like a millionaire for the next two rounds.",
+      "Give a dramatic acceptance speech for an imaginary award."
+    ]
+  },
+  "Street": {
+    Truth: [
+      "What is the wildest thing you have done with friends?",
+      "Have you ever been caught telling a lie?",
+      "What is your most embarrassing public moment?"
+    ],
+    Dare: [
+      "Perform your best street dance for 15 seconds.",
+      "Make up a funny rap about the person beside you.",
+      "Do your best impression of a famous celebrity."
+    ]
+  },
+  "Savage": {
+    Truth: [
+      "What is the biggest lie you have ever told?",
+      "Who here would survive the longest in a horror movie?",
+      "What is your most embarrassing secret?"
+    ],
+    Dare: [
+      "Let the group give you a ridiculous nickname.",
+      "Deliver a dramatic apology to an imaginary enemy.",
+      "Give your best evil villain laugh."
+    ]
+  },
+  "Couples": {
+    Truth: [
+      "What first attracts you to someone?",
+      "What is your idea of a perfect romantic evening?",
+      "Have you ever had a secret crush?"
+    ],
+    Dare: [
+      "Give someone a sincere compliment.",
+      "Act out a dramatic romantic movie scene.",
+      "Describe your dream date in 20 seconds."
+    ]
+  },
+  "Adult Humour": {
+    Truth: [
+      "What is your funniest dating disaster?",
+      "Have you ever sent a message to the wrong person?",
+      "What is your funniest awkward flirting moment?"
+    ],
+    Dare: [
+      "Deliver your best cheesy pickup line.",
+      "Act like you are flirting with an imaginary celebrity.",
+      "Tell a harmless adult joke."
+    ]
+  }
+};
+
+const punishments = [
+  "Speak in a dramatic royal voice for the next round.",
+  "Do a ridiculous dance for 15 seconds.",
+  "Sing the chorus of a song chosen by the group.",
+  "Give yourself a funny title for the rest of the game.",
+  "Tell the group your most embarrassing harmless habit.",
+  "Perform your best evil villain laugh.",
+  "Give everyone a dramatic weather report.",
+  "Talk like a robot until your next turn."
+];
+
+function addPlayer() {
+  const input = document.getElementById("playerName");
+  const name = input.value.trim();
+
+  if (!name) {
+    alert("Enter a player's name first.");
+    return;
+  }
+
+  if (players.some(p => p.toLowerCase() === name.toLowerCase())) {
+    alert("That player has already entered.");
+    return;
+  }
+
+  players.push(name);
+  input.value = "";
+  showPlayers();
+}
+
+function removePlayer(index) {
+  players.splice(index, 1);
+  showPlayers();
+}
+
+function showPlayers() {
+  const area = document.getElementById("players");
+
+  if (!players.length) {
+    area.innerHTML = '<p class="small">No players have entered the ritual.</p>';
+    return;
+  }
+
+  area.innerHTML = "";
+  players.forEach((name, index) => {
+    const row = document.createElement("div");
+    row.className = "player";
+
+    const label = document.createElement("span");
+    label.textContent = name;
+
+    const remove = document.createElement("button");
+    remove.className = "danger";
+    remove.textContent = "REMOVE";
+    remove.onclick = () => removePlayer(index);
+
+    row.appendChild(label);
+    row.appendChild(remove);
+    area.appendChild(row);
+  });
+}
+
+function randomItem(items) {
+  return items[Math.floor(Math.random() * items.length)];
+}
+
+function play(choice) {
+  if (players.length < 2) {
+    alert("Add at least two players to begin.");
+    return;
+  }
+
+  const player = randomItem(players);
+  const mode = document.getElementById("mode").value;
+  const type = choice === "Random"
+    ? randomItem(["Truth", "Dare"])
+    : choice;
+
+  const prompt = randomItem(challenges[mode][type]);
+
+  document.getElementById("chosen").textContent = player;
+  document.getElementById("type").textContent =
+    mode.toUpperCase() + " • " + type.toUpperCase();
+  document.getElementById("challenge").textContent = prompt;
+  document.getElementById("result").style.display = "block";
+}
+
+function punishment() {
+  if (!players.length) {
+    alert("Add players first.");
+    return;
+  }
+
+  const player = document.getElementById("chosen").textContent;
+
+  if (!player) {
+    alert("Start a round first.");
+    return;
+  }
+
+  document.getElementById("type").textContent =
+    "☠ THE PUNISHMENT CHAMBER ☠";
+
+  document.getElementById("challenge").textContent =
+    player + ": " + randomItem(punishments);
+}
+</script>
+</body>
+</html>
