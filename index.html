@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -6,79 +7,150 @@
 <meta name="theme-color" content="#071b16">
 <title>POTUS — Roman Imperial Edition</title>
 <style>
-:root{--bg:#071b16;--panel:#102820;--panel2:#17372b;--gold:#b89555;--gold2:#e0c58b;--ink:#f2e7ce;--muted:#b8aa8d;--red:#8b342d}
-*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at top,#1c3c2e 0,#091d17 48%,#040d0b 100%);color:var(--ink);font-family:Georgia,'Times New Roman',serif;min-height:100vh}
-header{text-align:center;padding:25px 14px 12px}.laurel{color:var(--gold2);font-size:24px;letter-spacing:8px}.brand{font-size:clamp(34px,9vw,58px);letter-spacing:5px;color:var(--gold2);text-shadow:0 2px 0 #4d3519,0 0 18px #b8955540;margin:5px 0}.subtitle{letter-spacing:3px;text-transform:uppercase;color:var(--muted);font-size:11px}
-main{width:min(900px,94%);margin:0 auto 40px}.panel{background:linear-gradient(145deg,#17372b,#0d241c);border:1px solid #8f7545;border-radius:14px;padding:16px;margin:13px 0;box-shadow:0 10px 30px #0007,inset 0 0 18px #d1ae4b0c}
-h2{font-size:17px;letter-spacing:2px;text-transform:uppercase;color:var(--gold2);margin:0 0 12px}.row{display:flex;gap:9px;flex-wrap:wrap;align-items:center}.row>*{flex:1 1 auto}
-input,select{background:#071711;color:var(--ink);border:1px solid #8f7545;border-radius:8px;padding:12px;font:16px Georgia;min-width:0}
-button{background:linear-gradient(#c5a66a,#8d6b36);color:#17130b;border:1px solid #e3c98f;border-radius:8px;padding:11px 14px;font:bold 14px Georgia;letter-spacing:.5px;cursor:pointer;box-shadow:0 3px 0 #49351b;transition:transform .12s,filter .12s}
-button:active{transform:translateY(2px);box-shadow:0 1px 0 #49351b}button.secondary{background:linear-gradient(#28483a,#142b21);color:var(--ink);border-color:#8f7545;box-shadow:0 3px 0 #050e0a}button.danger{background:linear-gradient(#a24a3e,#6d2822);color:#fff0d8;border-color:#c47c66}
-.realm-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:7px}.realm-btn{padding:11px 5px;font-size:12px;min-height:58px}.realm-btn.active{outline:2px solid var(--gold2);filter:brightness(1.2)}
+:root{--bg:#071b16;--panel:#102820;--gold:#b89555;--gold2:#e0c58b;--ink:#f2e7ce;--muted:#b8aa8d}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(ellipse at top,#1c3c2e,#091d17 48%,#040d0b);color:var(--ink);font-family:Georgia,serif;min-height:100vh}
+header{text-align:center;padding:25px 14px 12px}
+.laurel{color:var(--gold2);font-size:24px;letter-spacing:8px}
+.brand{font-size:clamp(34px,9vw,58px);letter-spacing:5px;color:var(--gold2);text-shadow:0 2px 0 #4d3519,0 0 18px #b8955540;margin:5px 0}
+.subtitle{letter-spacing:3px;text-transform:uppercase;color:var(--muted);font-size:11px}
+main{width:min(900px,94%);margin:0 auto 40px}
+.panel{background:linear-gradient(145deg,#17372b,#0d241c);border:1px solid #8f7545;border-radius:14px;padding:16px;margin:13px 0;box-shadow:0 10px 30px #0007,inset 0 0 18px #d1ae4b0c}
+h2{font-size:17px;letter-spacing:2px;text-transform:uppercase;color:var(--gold2);margin:0 0 12px}
+.row{display:flex;gap:9px;flex-wrap:wrap;align-items:center}
+.row>*{flex:1 1 auto}
+input{background:#071711;color:var(--ink);border:1px solid #8f7545;border-radius:8px;padding:12px;font:16px Georgia;min-width:0}
+button{background:linear-gradient(#c5a66a,#8d6b36);color:#17130b;border:1px solid #e3c98f;border-radius:8px;padding:11px 14px;font:bold 14px Georgia;cursor:pointer;box-shadow:0 3px 0 #49351b}
+button:active{transform:translateY(2px)}
+button.secondary{background:linear-gradient(#28483a,#142b21);color:var(--ink);border-color:#8f7545;box-shadow:0 3px 0 #050e0a}
+button.danger{background:linear-gradient(#a24a3e,#6d2822);color:#fff0d8}
+.realm-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:7px}
+.realm-btn{padding:11px 5px;font-size:12px;min-height:58px}
+.realm-btn.active{outline:2px solid var(--gold2);filter:brightness(1.2)}
 #realmNote{color:var(--muted);font-size:13px;margin-top:9px;text-align:center}
-.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}.stat{background:#071711;border:1px solid #685532;border-radius:8px;text-align:center;padding:10px 4px}.stat strong{display:block;color:var(--gold2);font-size:22px}.stat span{font-size:10px;letter-spacing:1px;color:var(--muted);text-transform:uppercase}
-#card{position:relative;text-align:center;min-height:245px;padding:24px 18px;border:2px solid var(--gold);border-radius:13px;background:radial-gradient(ellipse at center,#f0e2c2 0,#d6c39a 75%,#a58a58 100%);color:#2c2417;box-shadow:inset 0 0 0 5px #70542c,inset 0 0 0 7px #ead7a9,0 15px 35px #0008;display:flex;flex-direction:column;justify-content:center;overflow:hidden}
-#card:before,#card:after{content:"✦  ❧  ✦";position:absolute;color:#76572b;font-size:20px;left:0;right:0;letter-spacing:9px}#card:before{top:8px}#card:after{bottom:8px}
-#card .card-top{font-size:12px;letter-spacing:3px;text-transform:uppercase;color:#6b512b}#card .card-type{font-size:19px;letter-spacing:3px;margin:12px 0;color:#67471e;font-weight:bold}#challenge{font-size:clamp(20px,5vw,29px);line-height:1.35;margin:5px auto;max-width:700px;font-weight:bold}#assigned{font-size:14px;color:#594425;margin-top:13px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.stat{background:#071711;border:1px solid #685532;border-radius:8px;text-align:center;padding:10px 4px}
+.stat strong{display:block;color:var(--gold2);font-size:22px}
+.stat span{font-size:10px;letter-spacing:1px;color:var(--muted);text-transform:uppercase}
+#card{position:relative;text-align:center;min-height:245px;padding:24px 18px;border:2px solid var(--gold);border-radius:13px;background:radial-gradient(ellipse,#f0e2c2,#d6c39a 75%,#a58a58);color:#2c2417;box-shadow:inset 0 0 0 5px #70542c,inset 0 0 0 7px #ead7a9,0 15px 35px #0008;display:flex;flex-direction:column;justify-content:center;overflow:hidden}
+#card:before,#card:after{content:"✦ ❧ ✦";position:absolute;color:#76572b;font-size:20px;left:0;right:0;letter-spacing:9px}
+#card:before{top:8px}
+#card:after{bottom:8px}
+#card .card-top{font-size:12px;letter-spacing:3px;text-transform:uppercase;color:#6b512b}
+#card .card-type{font-size:19px;letter-spacing:3px;margin:12px 0;color:#67471e;font-weight:bold}
+#challenge{font-size:clamp(20px,5vw,29px);line-height:1.35;margin:5px auto;max-width:700px;font-weight:bold}
+#assigned{font-size:14px;color:#594425;margin-top:13px}
 .card-empty{font-size:18px;color:#634e2e;line-height:1.5}
-.actions{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px}.actions button{min-height:48px}
-.player-list{display:flex;gap:7px;flex-wrap:wrap;margin-top:10px}.player-chip{background:#071711;border:1px solid #80683d;border-radius:20px;padding:6px 10px;font-size:12px;color:var(--ink)}
-table{width:100%;border-collapse:collapse;font-size:13px}th,td{text-align:left;padding:8px 5px;border-bottom:1px solid #ffffff20}th{color:var(--gold2);font-weight:normal;letter-spacing:1px;text-transform:uppercase;font-size:10px}
-.small{font-size:12px;color:var(--muted)}.section-head{display:flex;justify-content:space-between;align-items:center;gap:10px}.toggle{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--muted)}.toggle input{accent-color:#b89555;min-width:auto}
+.actions{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px}
+.actions button{min-height:48px}
+.player-list{display:flex;gap:7px;flex-wrap:wrap;margin-top:10px}
+.player-chip{background:#071711;border:1px solid #80683d;border-radius:20px;padding:6px 10px;font-size:12px}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th,td{text-align:left;padding:8px 5px;border-bottom:1px solid #ffffff20}
+th{color:var(--gold2);font-weight:normal;letter-spacing:1px;text-transform:uppercase;font-size:10px}
+.small{font-size:12px;color:var(--muted)}
+.section-head{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.toggle{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--muted)}
+.toggle input{accent-color:#b89555;min-width:auto}
 footer{text-align:center;color:#81785f;font-size:11px;padding:10px 20px 30px;letter-spacing:1px}
-.realm-love #card{background:radial-gradient(ellipse,#f3dfd5,#d6b5a8);border-color:#a85b5b}.realm-street #card{background:radial-gradient(ellipse,#d8d5ca,#a7a49a);border-color:#817e75}.realm-savage #card{background:radial-gradient(ellipse,#e8d3b0,#b99a70);border-color:#a15c36}.realm-adult #card{background:radial-gradient(ellipse,#ead6bd,#c5a783);border-color:#a66c4c}
-@media(max-width:600px){.realm-grid{grid-template-columns:repeat(3,1fr)}.stats{grid-template-columns:repeat(2,1fr)}.actions{grid-template-columns:repeat(2,1fr)}.actions button:last-child{grid-column:span 2}.panel{padding:13px}.brand{letter-spacing:3px}}
+.realm-love #card{background:radial-gradient(ellipse,#f3dfd5,#d6b5a8);border-color:#a85b5b}
+.realm-street #card{background:radial-gradient(ellipse,#d8d5ca,#a7a49a);border-color:#817e75}
+.realm-savage #card{background:radial-gradient(ellipse,#e8d3b0,#b99a70);border-color:#a15c36}
+.realm-adult #card{background:radial-gradient(ellipse,#ead6bd,#c5a783);border-color:#a66c4c}
+@media(max-width:600px){
+.realm-grid{grid-template-columns:repeat(3,1fr)}
+.stats{grid-template-columns:repeat(2,1fr)}
+.actions{grid-template-columns:repeat(2,1fr)}
+.actions button:last-child{grid-column:span 2}
+.panel{padding:13px}
+.brand{letter-spacing:3px}
+}
 </style>
 </head>
 <body>
-<header><div class="laurel">❧ ✦ ❧</div><div class="brand">POTUS</div><div class="subtitle">The Witch’s Table · Roman Imperial Edition</div><div class="laurel">— SPQR —</div></header>
+<header>
+<div class="laurel">❧ ✦ ❧</div>
+<div class="brand">POTUS</div>
+<div class="subtitle">The Witch’s Table · Roman Imperial Edition</div>
+<div class="laurel">— SPQR —</div>
+</header>
+
 <main id="app" class="realm-luxury">
 <section class="panel">
 <h2>I · Assemble the players</h2>
-<div class="row"><input id="playerName" placeholder="Enter a player's name" maxlength="24"><button onclick="addPlayer()">Add player</button></div>
+<div class="row">
+<input id="playerName" placeholder="Enter a player's name" maxlength="24">
+<button onclick="addPlayer()">Add player</button>
+</div>
 <div class="player-list" id="players"><span class="small">Add at least one player to begin.</span></div>
 </section>
+
 <section class="panel">
 <h2>II · Choose your realm</h2>
-<div class="realm-grid" id="realmButtons">
+<div class="realm-grid">
 <button class="realm-btn active" data-realm="luxury" onclick="selectRealm('luxury')">♛<br>Luxury</button>
 <button class="realm-btn" data-realm="street" onclick="selectRealm('street')">◆<br>Street</button>
 <button class="realm-btn" data-realm="savage" onclick="selectRealm('savage')">⚔<br>Savage</button>
 <button class="realm-btn" data-realm="love" onclick="selectRealm('love')">❦<br>Love</button>
 <button class="realm-btn" data-realm="adult" onclick="selectRealm('adult')">🍷<br>Adult Humour</button>
-</div><div id="realmNote">A world of wealth, influence and imperial elegance.</div>
+</div>
+<div id="realmNote">A world of wealth, influence and imperial elegance.</div>
 </section>
+
 <section class="panel">
-<div class="section-head"><h2>III · The imperial table</h2><label class="toggle"><input type="checkbox" id="soundToggle" checked onchange="soundOn=this.checked"> Sound effects</label></div>
+<div class="section-head">
+<h2>III · The imperial table</h2>
+<label class="toggle"><input type="checkbox" id="soundToggle" checked onchange="soundOn=this.checked"> Sound effects</label>
+</div>
 <div class="stats">
-<div class="stat"><strong id="roundCount">0</strong><span>Round</span></div><div class="stat"><strong id="turnCount">0</strong><span>Challenges drawn</span></div><div class="stat"><strong id="doneCount">0</strong><span>Completed</span></div><div class="stat"><strong id="skipCount">0</strong><span>Skipped</span></div>
+<div class="stat"><strong id="roundCount">0</strong><span>Round</span></div>
+<div class="stat"><strong id="turnCount">0</strong><span>Challenges drawn</span></div>
+<div class="stat"><strong id="doneCount">0</strong><span>Completed</span></div>
+<div class="stat"><strong id="skipCount">0</strong><span>Skipped</span></div>
 </div>
-<div id="card" style="margin-top:14px"><div class="card-top">Senatus Populusque Romanus</div><div class="card-type">THE TABLE AWAITS</div><div id="challenge" class="card-empty">Add your players, choose a realm, and draw your first challenge.</div><div id="assigned"></div></div>
+<div id="card" style="margin-top:14px">
+<div class="card-top">Senatus Populusque Romanus</div>
+<div class="card-type">THE TABLE AWAITS</div>
+<div id="challenge" class="card-empty">Add your players, choose a realm, and draw your first challenge.</div>
+<div id="assigned"></div>
+</div>
 <div class="actions">
-<button onclick="draw('TRUTH')">Truth</button><button onclick="draw('DARE')">Dare</button><button onclick="draw('RANDOM')">⚄ Random</button>
-<button class="secondary" onclick="punishment()">☠ Punishment Chamber</button><button class="secondary" onclick="skipChallenge()">Skip</button><button onclick="completeChallenge()">Complete · +1 point</button>
+<button onclick="draw('TRUTH')">Truth</button>
+<button onclick="draw('DARE')">Dare</button>
+<button onclick="draw('RANDOM')">⚄ Random</button>
+<button class="secondary" onclick="punishment()">☠ Punishment Chamber</button>
+<button class="secondary" onclick="skipChallenge()">Skip</button>
+<button onclick="completeChallenge()">Complete · +1 point</button>
 </div>
-<div class="row" style="margin-top:10px"><button class="secondary" onclick="testSound()">Test sound</button><button class="danger" onclick="resetGame()">Reset game</button></div>
+<div class="row" style="margin-top:10px">
+<button class="secondary" onclick="testSound()">Test sound</button>
+<button class="danger" onclick="resetGame()">Reset game</button>
+</div>
 <p class="small">Everyone may pass any prompt without pressure. Keep all challenges safe, respectful and consensual.</p>
 </section>
+
 <section class="panel">
 <h2>IV · Imperial scoreboard</h2>
 <div id="scoreboard"><p class="small">Your players' scores will appear here.</p></div>
 </section>
+
 <section class="panel">
 <h2>V · Player statistics</h2>
 <div id="statistics"><p class="small">Statistics will appear after the game begins.</p></div>
 </section>
 </main>
+
 <footer>✦ IMPERIUM · HONOUR · WIT · GLORY ✦</footer>
+
 <script>
 const realmInfo={
- luxury:{name:"Luxury",note:"A world of wealth, influence and imperial elegance.",topics:["royal feast","lavish holiday","private palace","designer style","fine dining","golden throne","luxury transport","grand celebration","personal fortune","VIP treatment"]},
- street:{name:"Street",note:"Street culture, quick thinking, bold moves and city life.",topics:["street style","your neighbourhood","music taste","market bargaining","city survival","dance battle","best slang","street food","team loyalty","urban adventure"]},
- savage:{name:"Savage",note:"Gladiator spirit: fearless questions and bold, playful challenges.",topics:["arena courage","rivalry","battle strategy","ancient Rome","bragging rights","team tactics","legendary victory","fearless attitude","competition","warrior wisdom"]},
- love:{name:"Love",note:"Romance, affection, sweet confessions and playful chemistry.",topics:["romantic gesture","ideal date","first impression","love song","dream partner","sweet compliment","perfect kiss","relationship green flag","candlelit evening","love language"]},
- adult:{name:"Adult Humour",note:"Cheeky grown-up humour. Keep it light, respectful and non-explicit.",topics:["awkward flirting","terrible pickup line","dating disaster","cheeky confession","embarrassing crush","romantic comedy","double meaning","silly fantasy date","bad habit","funny misunderstanding"]}
+luxury:{name:"Luxury",note:"A world of wealth, influence and imperial elegance.",topics:["royal feast","lavish holiday","private palace","designer style","fine dining","golden throne","luxury transport","grand celebration","personal fortune","VIP treatment"]},
+street:{name:"Street",note:"Street culture, quick thinking, bold moves and city life.",topics:["street style","your neighbourhood","music taste","market bargaining","city survival","dance battle","best slang","street food","team loyalty","urban adventure"]},
+savage:{name:"Savage",note:"Gladiator spirit: fearless questions and bold, playful challenges.",topics:["arena courage","rivalry","battle strategy","ancient Rome","bragging rights","team tactics","legendary victory","fearless attitude","competition","warrior wisdom"]},
+love:{name:"Love",note:"Romance, affection, sweet confessions and playful chemistry.",topics:["romantic gesture","ideal date","first impression","love song","dream partner","sweet compliment","perfect kiss","relationship green flag","candlelit evening","love language"]},
+adult:{name:"Adult Humour",note:"Cheeky grown-up humour. Keep it light, respectful and non-explicit.",topics:["awkward flirting","terrible pickup line","dating disaster","cheeky confession","embarrassing crush","romantic comedy","double meaning","silly fantasy date","bad habit","funny misunderstanding"]}
 };
+
 const truthTemplates=[
 "Tell the table your funniest memory involving {x}.",
 "What is your most unpopular opinion about {x}?",
@@ -91,6 +163,7 @@ const truthTemplates=[
 "What is your most embarrassing moment involving {x}?",
 "Give yourself a score out of ten for your skill at {x}, and explain."
 ];
+
 const dareTemplates=[
 "Give a ten-second dramatic speech about {x}.",
 "Act out {x} without using words; let the table guess.",
@@ -103,39 +176,293 @@ const dareTemplates=[
 "Let the group choose one harmless word you must include in your next sentence about {x}.",
 "Give a sincere compliment to another player inspired by {x}."
 ];
+
 function buildDeck(type,realm){
- const direct=type==="truth"?[
- "What is one secret ambition you have never shared with this table?","Which player would make the best emperor or empress?","What is the most ridiculous thing you have done to impress someone?","What is a habit you know you should probably change?","What is one thing people often misunderstand about you?","When did you last laugh so hard you could not speak?","What is your most treasured possession and why?","Which of your decisions taught you the most?","What is something you are secretly very proud of?","If you could relive one joyful day, which would it be?"
- ]:[
- "Give your best emperor's wave to the whole room.","Walk three steps like you are entering a gladiator arena.","Make a dramatic toast to the player opposite you.","Speak like a Roman senator until your next turn.","Invent a new handshake with another willing player.","Perform your best victory celebration in five seconds.","Give the person on your right a royal compliment.","Pretend to unveil an imaginary treasure.","Make a heroic pose and hold it for five seconds.","Deliver a weather report as if the city is under a dragon attack."
- ];
- const templates=type==="truth"?truthTemplates:dareTemplates;
- const out=[...direct];
- realmInfo[realm].topics.forEach(topic=>templates.forEach(t=>out.push(t.replaceAll("{x}",topic))));
- return out.slice(0,100);
-}
-const decks={};Object.keys(realmInfo).forEach(r=>decks[r]={truth:buildDeck("truth",r),dare:buildDeck("dare",r)});
-const punishments=[
-"Speak in a grand imperial voice until your next turn.","Do a slow-motion victory celebration.","Give another player an exaggerated royal title.","Tell a joke worthy of the Colosseum.","Balance an imaginary crown while giving a speech.","Do your best statue impression for ten seconds.","Make up a motto for the group.","Let the group choose a harmless pose for you.","Give a dramatic reading of the last message you sent, only if you are comfortable sharing it.","Perform a tiny seated dance.","Name three things that deserve a medal.","Give a sincere compliment to every player.","Pretend to be a tour guide showing the palace.","Create a new Roman law that would make everyone laugh.","Do your best villain laugh.","Describe your day as a dramatic movie trailer.","Speak one sentence like a royal poet.","Make a sound effect for an approaching chariot.","Invent a new nickname for yourself.","Strike a heroic pose for the next photo, if everyone agrees.","Act out a famous emotion without words.","Tell the group a harmless, funny confession.","Make up a two-line chant for your team.","Give a five-second acceptance speech for an imaginary award.","Do a tiny runway walk beside your chair.","Pretend your shoe is a priceless artefact.","Say the alphabet with a dramatic pause after every third letter.","Describe the player on your left as a legendary hero.","Make up a slogan for the Roman Empire.","Lead the table in a quiet round of applause.","Give a weather forecast for the next century.","Pretend to conduct an invisible orchestra.","Invent a royal greeting and teach it to the group.","Say something ordinary as if it is the greatest news in history.","Do your best impression of a confused tourist in Rome.","Name five things you would pack for a palace holiday.","Give a motivational speech to an imaginary army.","Make a harmless animal noise chosen by the group.","Tell a short story using the words crown, olive and thunder.","Take a bow like the curtain just fell."
+const direct=type==="truth"?[
+"What is one secret ambition you have never shared with this table?",
+"Which player would make the best emperor or empress?",
+"What is the most ridiculous thing you have done to impress someone?",
+"What is a habit you know you should probably change?",
+"What is one thing people often misunderstand about you?",
+"When did you last laugh so hard you could not speak?",
+"What is your most treasured possession and why?",
+"Which of your decisions taught you the most?",
+"What is something you are secretly very proud of?",
+"If you could relive one joyful day, which would it be?"
+]:[
+"Give your best emperor's wave to the whole room.",
+"Walk three steps like you are entering a gladiator arena.",
+"Make a dramatic toast to the player opposite you.",
+"Speak like a Roman senator until your next turn.",
+"Invent a new handshake with another willing player.",
+"Perform your best victory celebration in five seconds.",
+"Give the person on your right a royal compliment.",
+"Pretend to unveil an imaginary treasure.",
+"Make a heroic pose and hold it for five seconds.",
+"Deliver a weather report as if the city is under a dragon attack."
 ];
-let players=[],currentIndex=-1,currentPlayer=null,currentType=null,currentChallenge=null,realm="luxury",round=0,draws=0,completed=0,skipped=0,soundOn=true,stats={};
-function addPlayer(){const el=document.getElementById("playerName"),name=el.value.trim();if(!name)return;if(players.some(p=>p.name.toLowerCase()===name.toLowerCase())){alert("That player is already at the table.");return;}players.push({name,score:0});stats[name]={truth:0,dare:0,punishment:0,completed:0,skipped:0};el.value="";renderPlayers();renderBoard();tone(520,.08);}
-document.getElementById("playerName").addEventListener("keydown",e=>{if(e.key==="Enter")addPlayer()});
-function renderPlayers(){document.getElementById("players").innerHTML=players.length?players.map(p=>`<span class="player-chip">${escapeHtml(p.name)}</span>`).join(""):'<span class="small">Add at least one player to begin.</span>';}
-function escapeHtml(s){return s.replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
-function selectRealm(r){realm=r;document.getElementById("app").className="realm-"+r;document.querySelectorAll(".realm-btn").forEach(b=>b.classList.toggle("active",b.dataset.realm===r));document.getElementById("realmNote").textContent=realmInfo[r].note;tone(420,.07);}
-function choosePlayer(){if(!players.length){alert("Add at least one player first.");return null;}currentIndex=(currentIndex+1)%players.length;return players[currentIndex];}
-function draw(kind){const p=choosePlayer();if(!p)return;let type=kind==="RANDOM"?(Math.random()<.5?"TRUTH":"DARE"):kind;const deck=decks[realm][type.toLowerCase()];currentPlayer=p;currentType=type;currentChallenge=deck[Math.floor(Math.random()*deck.length)];draws++;round++;stats[p.name][type.toLowerCase()]++;showCard(type,currentChallenge,p.name);tone(type==="TRUTH"?560:760,.13);renderBoard();}
-function punishment(){const p=choosePlayer();if(!p)return;currentPlayer=p;currentType="PUNISHMENT";currentChallenge=punishments[Math.floor(Math.random()*punishments.length)];draws++;round++;stats[p.name].punishment++;showCard("☠ THE PUNISHMENT CHAMBER ☠",currentChallenge,p.name);tone(180,.25);}
-function showCard(type,challenge,name){document.querySelector("#card .card-top").textContent="SENATUS POPULUSQUE ROMANUS · "+realmInfo[realm].name.toUpperCase();document.querySelector("#card .card-type").textContent=type==="TRUTH"?"VERITAS · TRUTH":type==="DARE"?"AUDACIA · DARE":type;document.getElementById("challenge").className="";document.getElementById("challenge").textContent=challenge;document.getElementById("assigned").textContent="Chosen player: "+name;}
-function skipChallenge(){if(!currentPlayer||!currentChallenge){alert("Draw a challenge first.");return;}stats[currentPlayer.name].skipped++;skipped++;currentPlayer=null;currentChallenge=null;document.getElementById("challenge").textContent="Challenge passed. The table awaits the next draw.";document.getElementById("challenge").className="card-empty";document.getElementById("assigned").textContent="";tone(300,.08);renderBoard();}
-function completeChallenge(){if(!currentPlayer||!currentChallenge){alert("Draw a challenge first.");return;}currentPlayer.score++;stats[currentPlayer.name].completed++;completed++;currentPlayer=null;currentChallenge=null;document.getElementById("challenge").textContent="Glory to the player! One point has been awarded.";document.getElementById("challenge").className="card-empty";document.getElementById("assigned").textContent="";tone(880,.16);renderBoard();}
-function renderBoard(){document.getElementById("roundCount").textContent=round;document.getElementById("turnCount").textContent=draws;document.getElementById("doneCount").textContent=completed;document.getElementById("skipCount").textContent=skipped;document.getElementById("scoreboard").innerHTML=players.length?`<table><thead><tr><th>Player</th><th>Points</th><th>Adjust</th></tr></thead><tbody>${players.slice().sort((a,b)=>b.score-a.score).map(p=>`<tr><td>${escapeHtml(p.name)}</td><td><strong>${p.score}</strong></td><td><button class="secondary" style="padding:5px 10px" onclick="adjustScore('${encodeURIComponent(p.name)}',-1)">−</button> <button class="secondary" style="padding:5px 10px" onclick="adjustScore('${encodeURIComponent(p.name)}',1)">+</button></td></tr>`).join("")}</tbody></table>`:'<p class="small">Your players’ scores will appear here.</p>';document.getElementById("statistics").innerHTML=players.length?`<table><thead><tr><th>Player</th><th>Truth</th><th>Dare</th><th>Punish.</th><th>Done</th><th>Skip</th></tr></thead><tbody>${players.map(p=>{let s=stats[p.name];return `<tr><td>${escapeHtml(p.name)}</td><td>${s.truth}</td><td>${s.dare}</td><td>${s.punishment}</td><td>${s.completed}</td><td>${s.skipped}</td></tr>`}).join("")}</tbody></table>`:'<p class="small">Statistics will appear after the game begins.</p>';}
-function adjustScore(encoded,delta){const p=players.find(x=>x.name===decodeURIComponent(encoded));if(p){p.score=Math.max(0,p.score+delta);renderBoard();}}
-function resetGame(){if(!confirm("Reset all rounds, scores and player statistics?"))return;players=[];stats={};currentIndex=-1;currentPlayer=null;currentChallenge=null;round=draws=completed=skipped=0;renderPlayers();renderBoard();document.querySelector("#card .card-top").textContent="SENATUS POPULUSQUE ROMANUS";document.querySelector("#card .card-type").textContent="THE TABLE AWAITS";document.getElementById("challenge").textContent="Add your players, choose a realm, and draw your first challenge.";document.getElementById("challenge").className="card-empty";document.getElementById("assigned").textContent="";selectRealm("luxury");}
-function tone(freq,duration){if(!soundOn)return;try{const C=window.AudioContext||window.webkitAudioContext;if(!C)return;const ctx=new C(),osc=ctx.createOscillator(),gain=ctx.createGain();osc.type="triangle";osc.frequency.value=freq;gain.gain.setValueAtTime(.045,ctx.currentTime);gain.gain.exponentialRampToValueAtTime(.001,ctx.currentTime+duration);osc.connect(gain);gain.connect(ctx.destination);osc.start();osc.stop(ctx.currentTime+duration);osc.onended=()=>ctx.close();}catch(e){}}
-function testSound(){soundOn=document.getElementById("soundToggle").checked;tone(440,.12);setTimeout(()=>tone(660,.12),150);setTimeout(()=>tone(880,.18),300);}
-renderPlayers();renderBoard();
+const templates=type==="truth"?truthTemplates:dareTemplates;
+const out=[...direct];
+realmInfo[realm].topics.forEach(topic=>templates.forEach(t=>out.push(t.replaceAll("{x}",topic))));
+return out.slice(0,100);
+}
+
+const decks={};
+Object.keys(realmInfo).forEach(r=>{
+decks[r]={truth:buildDeck("truth",r),dare:buildDeck("dare",r)};
+});
+
+const punishments=[
+"Speak in a grand imperial voice until your next turn.",
+"Do a slow-motion victory celebration.",
+"Give another player an exaggerated royal title.",
+"Tell a joke worthy of the Colosseum.",
+"Balance an imaginary crown while giving a speech.",
+"Do your best statue impression for ten seconds.",
+"Make up a motto for the group.",
+"Let the group choose a harmless pose for you.",
+"Tell a harmless, funny confession.",
+"Perform a tiny seated dance.",
+"Name three things that deserve a medal.",
+"Give a sincere compliment to every player.",
+"Pretend to be a tour guide showing the palace.",
+"Create a new Roman law that would make everyone laugh.",
+"Do your best villain laugh.",
+"Describe your day as a dramatic movie trailer.",
+"Speak one sentence like a royal poet.",
+"Make a sound effect for an approaching chariot.",
+"Invent a new nickname for yourself.",
+"Strike a heroic pose for the next photo, if everyone agrees.",
+"Act out a famous emotion without words.",
+"Tell the group a harmless, funny confession.",
+"Make up a two-line chant for your team.",
+"Give a five-second acceptance speech for an imaginary award.",
+"Do a tiny runway walk beside your chair.",
+"Pretend your shoe is a priceless artefact.",
+"Say the alphabet with a dramatic pause after every third letter.",
+"Describe the player on your left as a legendary hero.",
+"Make up a slogan for the Roman Empire.",
+"Lead the table in a quiet round of applause.",
+"Give a weather forecast for the next century.",
+"Pretend to conduct an invisible orchestra.",
+"Invent a royal greeting and teach it to the group.",
+"Say something ordinary as if it is the greatest news in history.",
+"Do your best impression of a confused tourist in Rome.",
+"Name five things you would pack for a palace holiday.",
+"Give a motivational speech to an imaginary army.",
+"Make a harmless animal noise chosen by the group.",
+"Tell a short story using the words crown, olive and thunder.",
+"Take a bow like the curtain just fell."
+];
+
+let players=[];
+let currentIndex=-1;
+let currentPlayer=null;
+let currentType=null;
+let currentChallenge=null;
+let realm="luxury";
+let round=0,draws=0,completed=0,skipped=0;
+let soundOn=true;
+let stats={};
+
+function addPlayer(){
+const el=document.getElementById("playerName");
+const name=el.value.trim();
+if(!name)return;
+if(players.some(p=>p.name.toLowerCase()===name.toLowerCase())){
+alert("That player is already at the table.");
+return;
+}
+players.push({name,score:0});
+stats[name]={truth:0,dare:0,punishment:0,completed:0,skipped:0};
+el.value="";
+renderPlayers();
+renderBoard();
+tone(520,.08);
+}
+
+document.getElementById("playerName").addEventListener("keydown",e=>{
+if(e.key==="Enter")addPlayer();
+});
+
+function escapeHtml(s){
+return s.replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+}
+
+function renderPlayers(){
+document.getElementById("players").innerHTML=players.length?
+players.map(p=>`<span class="player-chip">${escapeHtml(p.name)}</span>`).join("") :
+'<span class="small">Add at least one player to begin.</span>';
+}
+
+function selectRealm(r){
+realm=r;
+document.getElementById("app").className="realm-"+r;
+document.querySelectorAll(".realm-btn").forEach(b=>b.classList.toggle("active",b.dataset.realm===r));
+document.getElementById("realmNote").textContent=realmInfo[r].note;
+tone(420,.07);
+}
+
+function choosePlayer(){
+if(!players.length){
+alert("Add at least one player first.");
+return null;
+}
+currentIndex=(currentIndex+1)%players.length;
+return players[currentIndex];
+}
+
+function draw(kind){
+const p=choosePlayer();
+if(!p)return;
+let type=kind==="RANDOM"?(Math.random()<.5?"TRUTH":"DARE"):kind;
+const deck=decks[realm][type.toLowerCase()];
+currentPlayer=p;
+currentType=type;
+currentChallenge=deck[Math.floor(Math.random()*deck.length)];
+draws++;
+round++;
+stats[p.name][type.toLowerCase()]++;
+showCard(type,currentChallenge,p.name);
+tone(type==="TRUTH"?560:760,.13);
+renderBoard();
+}
+
+function punishment(){
+const p=choosePlayer();
+if(!p)return;
+currentPlayer=p;
+currentType="PUNISHMENT";
+currentChallenge=punishments[Math.floor(Math.random()*punishments.length)];
+draws++;
+round++;
+stats[p.name].punishment++;
+showCard("☠ THE PUNISHMENT CHAMBER ☠",currentChallenge,p.name);
+tone(180,.25);
+}
+
+function showCard(type,challenge,name){
+document.querySelector("#card .card-top").textContent=
+"SENATUS POPULUSQUE ROMANUS · "+realmInfo[realm].name.toUpperCase();
+document.querySelector("#card .card-type").textContent=
+type==="TRUTH"?"VERITAS · TRUTH":type==="DARE"?"AUDACIA · DARE":type;
+document.getElementById("challenge").className="";
+document.getElementById("challenge").textContent=challenge;
+document.getElementById("assigned").textContent="Chosen player: "+name;
+}
+
+function skipChallenge(){
+if(!currentPlayer||!currentChallenge){
+alert("Draw a challenge first.");
+return;
+}
+stats[currentPlayer.name].skipped++;
+skipped++;
+currentPlayer=null;
+currentChallenge=null;
+document.getElementById("challenge").textContent="Challenge passed. The table awaits the next draw.";
+document.getElementById("challenge").className="card-empty";
+document.getElementById("assigned").textContent="";
+tone(300,.08);
+renderBoard();
+}
+
+function completeChallenge(){
+if(!currentPlayer||!currentChallenge){
+alert("Draw a challenge first.");
+return;
+}
+currentPlayer.score++;
+stats[currentPlayer.name].completed++;
+completed++;
+currentPlayer=null;
+currentChallenge=null;
+document.getElementById("challenge").textContent="Glory to the player! One point has been awarded.";
+document.getElementById("challenge").className="card-empty";
+document.getElementById("assigned").textContent="";
+tone(880,.16);
+renderBoard();
+}
+
+function renderBoard(){
+document.getElementById("roundCount").textContent=round;
+document.getElementById("turnCount").textContent=draws;
+document.getElementById("doneCount").textContent=completed;
+document.getElementById("skipCount").textContent=skipped;
+
+document.getElementById("scoreboard").innerHTML=players.length?
+`<table><thead><tr><th>Player</th><th>Points</th><th>Adjust</th></tr></thead><tbody>
+${players.slice().sort((a,b)=>b.score-a.score).map(p=>
+`<tr><td>${escapeHtml(p.name)}</td><td><strong>${p.score}</strong></td>
+<td><button class="secondary" style="padding:5px 10px" onclick="adjustScore('${encodeURIComponent(p.name)}',-1)">−</button>
+<button class="secondary" style="padding:5px 10px" onclick="adjustScore('${encodeURIComponent(p.name)}',1)">+</button></td></tr>`
+).join("")}</tbody></table>`:
+'<p class="small">Your players’ scores will appear here.</p>';
+
+document.getElementById("statistics").innerHTML=players.length?
+`<table><thead><tr><th>Player</th><th>Truth</th><th>Dare</th><th>Punish.</th><th>Done</th><th>Skip</th></tr></thead><tbody>
+${players.map(p=>{
+let s=stats[p.name];
+return `<tr><td>${escapeHtml(p.name)}</td><td>${s.truth}</td><td>${s.dare}</td><td>${s.punishment}</td><td>${s.completed}</td><td>${s.skipped}</td></tr>`;
+}).join("")}</tbody></table>`:
+'<p class="small">Statistics will appear after the game begins.</p>';
+}
+
+function adjustScore(encoded,delta){
+const p=players.find(x=>x.name===decodeURIComponent(encoded));
+if(p){
+p.score=Math.max(0,p.score+delta);
+renderBoard();
+}
+}
+
+function resetGame(){
+if(!confirm("Reset all rounds, scores and player statistics?"))return;
+players=[];
+stats={};
+currentIndex=-1;
+currentPlayer=null;
+currentChallenge=null;
+round=draws=completed=skipped=0;
+renderPlayers();
+renderBoard();
+document.querySelector("#card .card-top").textContent="SENATUS POPULUSQUE ROMANUS";
+document.querySelector("#card .card-type").textContent="THE TABLE AWAITS";
+document.getElementById("challenge").textContent="Add your players, choose a realm, and draw your first challenge.";
+document.getElementById("challenge").className="card-empty";
+document.getElementById("assigned").textContent="";
+selectRealm("luxury");
+}
+
+function tone(freq,duration){
+if(!soundOn)return;
+try{
+const C=window.AudioContext||window.webkitAudioContext;
+if(!C)return;
+const ctx=new C();
+const osc=ctx.createOscillator();
+const gain=ctx.createGain();
+osc.type="triangle";
+osc.frequency.value=freq;
+gain.gain.setValueAtTime(.045,ctx.currentTime);
+gain.gain.exponentialRampToValueAtTime(.001,ctx.currentTime+duration);
+osc.connect(gain);
+gain.connect(ctx.destination);
+osc.start();
+osc.stop(ctx.currentTime+duration);
+osc.onended=()=>ctx.close();
+}catch(e){}
+}
+
+function testSound(){
+soundOn=document.getElementById("soundToggle").checked;
+tone(440,.12);
+setTimeout(()=>tone(660,.12),150);
+setTimeout(()=>tone(880,.18),300);
+}
+
+renderPlayers();
+renderBoard();
 </script>
 </body>
 </html>
