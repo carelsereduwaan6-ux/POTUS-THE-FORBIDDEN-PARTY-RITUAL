@@ -50,12 +50,26 @@ footer{text-align:center;color:#81785f;font-size:11px;padding:10px 20px 30px;let
 .realm-love #card{box-shadow:inset 0 0 0 5px #70404c,inset 0 0 0 7px #f0d8dc,0 15px 35px #0009}
 @media(max-width:600px){#app{padding-left:5px;padding-right:5px}}
 
+
+/* Dedicated home and realm screens */
+[hidden]{display:none!important}
+.home-hero{text-align:center;padding:30px 14px 22px;margin:10px 0 16px;border:1px solid #b89555;border-radius:16px;background:linear-gradient(180deg,#081b16c9,#08130fee),radial-gradient(ellipse at center,#72532a,#08130f);box-shadow:inset 0 0 35px #d2ad5520,0 12px 30px #0008}
+.hero-laurel{font-size:22px;letter-spacing:5px;color:#e0c58b}.home-hero h1{font-size:clamp(23px,6vw,38px);letter-spacing:3px;color:#e0c58b;margin:12px 0 6px;text-shadow:0 3px 12px #000}.home-hero p{color:#d0c09d;letter-spacing:1px;margin:0}.hero-rule{color:#b89555;margin-top:16px;letter-spacing:8px}
+.home-intro{margin-top:14px}.realm-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.realm-btn{min-height:105px!important;border-radius:12px!important;font-size:15px!important;letter-spacing:1px!important;position:relative;overflow:hidden;text-shadow:0 2px 5px #000;box-shadow:inset 0 0 0 1px #ffffff18,0 5px 12px #0008!important}.realm-btn:after{content:'ENTER REALM  ›';display:block;font-size:9px;letter-spacing:2px;margin-top:9px;opacity:.8}
+.realm-btn[data-realm="luxury"]{background:linear-gradient(135deg,#80602b,#18251b)!important}.realm-btn[data-realm="street"]{background:linear-gradient(135deg,#496b6b,#152129)!important}.realm-btn[data-realm="savage"]{background:linear-gradient(135deg,#963f2c,#28130f)!important}.realm-btn[data-realm="love"]{background:linear-gradient(135deg,#98515d,#351b2b)!important}.realm-btn[data-realm="adult"]{background:linear-gradient(135deg,#9b7044,#39251b)!important}
+.realm-topbar{display:flex;align-items:center;gap:12px;padding:12px 4px 16px;position:sticky;top:0;z-index:5;background:linear-gradient(180deg,#06120ff2,#06120fca);backdrop-filter:blur(8px)}.realm-topbar>div{flex:1;text-align:center}.home-button{background:linear-gradient(145deg,#d3b777,#8d6b36)!important;color:#17130b!important;min-width:94px}.realm-kicker{font-size:9px;letter-spacing:2px;color:var(--realm-light)}#realmHeading{font-size:21px;letter-spacing:3px;color:var(--realm-light);font-weight:bold}.realm-mark{color:var(--realm-light);font-size:23px;min-width:28px;text-align:center}
+#realmScreen .panel{animation:realmEnter .28s ease both}@keyframes realmEnter{from{opacity:.35;transform:translateY(9px)}to{opacity:1;transform:translateY(0)}}
+@media(max-width:600px){.realm-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.realm-btn{min-height:94px!important}.realm-topbar{gap:7px}.home-button{min-width:82px;padding:10px 8px}}
+
 </style>
 </head>
 <body>
 <header><div class="laurel">❧ ✦ ❧</div><div class="brand">POTUS</div><div class="subtitle">The Witch’s Table · Roman Imperial Edition</div><div class="laurel">— SPQR —</div></header>
 <main id="app" class="realm-luxury">
-<section class="panel">
+<div id="homeScreen">
+<section class="home-hero"><div class="hero-laurel">❧ SPQR ❧</div><h1>THE IMPERIAL REALMS</h1><p>Choose your world. Claim your glory.</p><div class="hero-rule">✦ · · · ✦</div></section>
+<section class="panel home-intro">
+<h2>I · Assemble the players</h2>
 <h2>I · Assemble the players</h2>
 <div class="row"><input id="playerName" placeholder="Enter a player's name" maxlength="24"><button onclick="addPlayer()">Add player</button></div>
 <div class="player-list" id="players"><span class="small">Add at least one player to begin.</span></div>
@@ -81,7 +95,9 @@ footer{text-align:center;color:#81785f;font-size:11px;padding:10px 20px 30px;let
 </div>
 <div class="small" id="musicStatus" style="margin-top:9px">Soundtrack paused · Tap Play to begin.</div>
 </section>
-
+</div>
+<div id="realmScreen" hidden>
+<div class="realm-topbar"><button class="home-button" onclick="goHome()">⌂ HOME</button><div><div class="realm-kicker">SENATUS POPULUSQUE ROMANUS</div><div id="realmHeading">LUXURY</div></div><span class="realm-mark">✦</span></div>
 <section class="panel">
 <div class="section-head"><h2>III · The imperial table</h2><label class="toggle"><input type="checkbox" id="soundToggle" checked onchange="soundOn=this.checked"> Sound effects</label></div>
 <div class="stats">
@@ -103,6 +119,7 @@ footer{text-align:center;color:#81785f;font-size:11px;padding:10px 20px 30px;let
 <h2>V · Player statistics</h2>
 <div id="statistics"><p class="small">Statistics will appear after the game begins.</p></div>
 </section>
+</div>
 </main>
 <footer>✦ IMPERIUM · HONOUR · WIT · GLORY ✦</footer>
 <script>
@@ -157,7 +174,13 @@ function addPlayer(){const el=document.getElementById("playerName"),name=el.valu
 document.getElementById("playerName").addEventListener("keydown",e=>{if(e.key==="Enter")addPlayer()});
 function renderPlayers(){document.getElementById("players").innerHTML=players.length?players.map(p=>`<span class="player-chip">${escapeHtml(p.name)}</span>`).join(""):'<span class="small">Add at least one player to begin.</span>';}
 function escapeHtml(s){return s.replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
-function selectRealm(r){realm=r;document.getElementById("app").className="realm-"+r;document.body.dataset.realm=r;document.querySelectorAll(".realm-btn").forEach(b=>b.classList.toggle("active",b.dataset.realm===r));document.getElementById("realmNote").textContent=realmInfo[r].note;tone(420,.07);}
+function selectRealm(r){realm=r;document.getElementById("app").className="realm-"+r;document.body.dataset.realm=r;document.querySelectorAll(".realm-btn").forEach(b=>b.classList.toggle("active",b.dataset.realm===r));document.getElementById("realmNote").textContent=realmInfo[r].note;document.getElementById("realmHeading").textContent=realmInfo[r].name.toUpperCase();goRealm();tone(420,.07);}
+function goRealm(){document.getElementById("homeScreen").hidden=true;document.getElementById("realmScreen").hidden=false;window.scrollTo(0,0);}
+function goHome(){document.getElementById("realmScreen").hidden=true;document.getElementById("homeScreen").hidden=false;window.scrollTo(0,0);tone(360,.07);}
+function handleAppBack(){if(!document.getElementById("realmScreen").hidden){goHome();return true;}return false;}
+window.addEventListener("keydown",e=>{if(e.key==="Escape")handleAppBack();});
+window.addEventListener("popstate",()=>{if(handleAppBack())history.pushState({potusHome:true},"",location.href);});
+history.pushState({potusHome:true},"",location.href);
 function choosePlayer(){if(!players.length){alert("Add at least one player first.");return null;}currentIndex=(currentIndex+1)%players.length;return players[currentIndex];}
 function draw(kind){const p=choosePlayer();if(!p)return;let type=kind==="RANDOM"?(Math.random()<.5?"TRUTH":"DARE"):kind;const deck=decks[realm][type.toLowerCase()];currentPlayer=p;currentType=type;currentChallenge=deck[Math.floor(Math.random()*deck.length)];draws++;round++;stats[p.name][type.toLowerCase()]++;showCard(type,currentChallenge,p.name);tone(type==="TRUTH"?560:760,.13);renderBoard();}
 function punishment(){const p=choosePlayer();if(!p)return;currentPlayer=p;currentType="PUNISHMENT";currentChallenge=punishments[Math.floor(Math.random()*punishments.length)];draws++;round++;stats[p.name].punishment++;showCard("☠ THE PUNISHMENT CHAMBER ☠",currentChallenge,p.name);tone(180,.25);}
@@ -166,7 +189,7 @@ function skipChallenge(){if(!currentPlayer||!currentChallenge){alert("Draw a cha
 function completeChallenge(){if(!currentPlayer||!currentChallenge){alert("Draw a challenge first.");return;}currentPlayer.score++;stats[currentPlayer.name].completed++;completed++;currentPlayer=null;currentChallenge=null;document.getElementById("challenge").textContent="Glory to the player! One point has been awarded.";document.getElementById("challenge").className="card-empty";document.getElementById("assigned").textContent="";tone(880,.16);renderBoard();}
 function renderBoard(){document.getElementById("roundCount").textContent=round;document.getElementById("turnCount").textContent=draws;document.getElementById("doneCount").textContent=completed;document.getElementById("skipCount").textContent=skipped;document.getElementById("scoreboard").innerHTML=players.length?`<table><thead><tr><th>Player</th><th>Points</th><th>Adjust</th></tr></thead><tbody>${players.slice().sort((a,b)=>b.score-a.score).map(p=>`<tr><td>${escapeHtml(p.name)}</td><td><strong>${p.score}</strong></td><td><button class="secondary" style="padding:5px 10px" onclick="adjustScore('${encodeURIComponent(p.name)}',-1)">−</button> <button class="secondary" style="padding:5px 10px" onclick="adjustScore('${encodeURIComponent(p.name)}',1)">+</button></td></tr>`).join("")}</tbody></table>`:'<p class="small">Your players’ scores will appear here.</p>';document.getElementById("statistics").innerHTML=players.length?`<table><thead><tr><th>Player</th><th>Truth</th><th>Dare</th><th>Punish.</th><th>Done</th><th>Skip</th></tr></thead><tbody>${players.map(p=>{let s=stats[p.name];return `<tr><td>${escapeHtml(p.name)}</td><td>${s.truth}</td><td>${s.dare}</td><td>${s.punishment}</td><td>${s.completed}</td><td>${s.skipped}</td></tr>`}).join("")}</tbody></table>`:'<p class="small">Statistics will appear after the game begins.</p>';}
 function adjustScore(encoded,delta){const p=players.find(x=>x.name===decodeURIComponent(encoded));if(p){p.score=Math.max(0,p.score+delta);renderBoard();}}
-function resetGame(){if(!confirm("Reset all rounds, scores and player statistics?"))return;players=[];stats={};currentIndex=-1;currentPlayer=null;currentChallenge=null;round=draws=completed=skipped=0;renderPlayers();renderBoard();document.querySelector("#card .card-top").textContent="SENATUS POPULUSQUE ROMANUS";document.querySelector("#card .card-type").textContent="THE TABLE AWAITS";document.getElementById("challenge").textContent="Add your players, choose a realm, and draw your first challenge.";document.getElementById("challenge").className="card-empty";document.getElementById("assigned").textContent="";selectRealm("luxury");}
+function resetGame(){if(!confirm("Reset all rounds, scores and player statistics?"))return;players=[];stats={};currentIndex=-1;currentPlayer=null;currentChallenge=null;round=draws=completed=skipped=0;renderPlayers();renderBoard();document.querySelector("#card .card-top").textContent="SENATUS POPULUSQUE ROMANUS";document.querySelector("#card .card-type").textContent="THE TABLE AWAITS";document.getElementById("challenge").textContent="Add your players, choose a realm, and draw your first challenge.";document.getElementById("challenge").className="card-empty";document.getElementById("assigned").textContent="";realm="luxury";document.getElementById("app").className="realm-luxury";document.getElementById("realmHeading").textContent="LUXURY";goHome();}
 function tone(freq,duration){if(!soundOn)return;try{const C=window.AudioContext||window.webkitAudioContext;if(!C)return;const ctx=new C(),osc=ctx.createOscillator(),gain=ctx.createGain();osc.type="triangle";osc.frequency.value=freq;gain.gain.setValueAtTime(.045,ctx.currentTime);gain.gain.exponentialRampToValueAtTime(.001,ctx.currentTime+duration);osc.connect(gain);gain.connect(ctx.destination);osc.start();osc.stop(ctx.currentTime+duration);osc.onended=()=>ctx.close();}catch(e){}}
 function testSound(){soundOn=document.getElementById("soundToggle").checked;tone(440,.12);setTimeout(()=>tone(660,.12),150);setTimeout(()=>tone(880,.18),300);}
 renderPlayers();renderBoard();
