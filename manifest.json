@@ -3,17 +3,14 @@
   "name": "POTUS - The Forbidden Party Ritual",
   "short_name": "POTUS",
   "description": "The Roman Imperial Edition of POTUS, a five-realm party game.",
+  "lang": "en",
+  "dir": "ltr",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
-  "display_override": [
-    "fullscreen",
-    "standalone"
-  ],
   "orientation": "portrait",
-  "background_color": "#071b16",
+  "background_color": "#07110f",
   "theme_color": "#071b16",
-  "lang": "en",
   "categories": [
     "games",
     "entertainment"
