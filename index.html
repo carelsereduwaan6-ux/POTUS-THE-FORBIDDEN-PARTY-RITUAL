@@ -1,165 +1,537 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#09080d">
-<title>POTUS — The Witch's Table</title>
+<meta name="theme-color" content="#100b16">
+<title>POTUS - The Witch's Table</title>
+
 <style>
-:root{--gold:#c5a66a;--silver:#b9b7c4;--ink:#09080d;--panel:#17131d;--muted:#aaa2b2;--red:#6e2638}
-*{box-sizing:border-box}body{margin:0;min-height:100vh;color:#eee9f0;font-family:Georgia,'Times New Roman',serif;background:radial-gradient(ellipse at 50% 0%,#342338 0,#17111e 42%,#08070b 100%);}
-body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.14;background-image:radial-gradient(#d7c7a0 .6px,transparent .7px);background-size:17px 17px}
-main{width:min(760px,94%);margin:auto;padding:26px 0 50px;position:relative}.frame{border:1px solid #8c744c;padding:18px;border-radius:18px;background:linear-gradient(145deg,#17131deF,#09080df2);box-shadow:0 0 35px #000, inset 0 0 25px #9d7d2914}
-header{text-align:center;padding:12px 8px 22px}.sigil{font-size:32px;color:var(--gold);letter-spacing:9px}.eyebrow{color:var(--silver);letter-spacing:4px;font-size:11px;text-transform:uppercase}h1{font-size:clamp(38px,9vw,66px);letter-spacing:7px;margin:8px 0 0;color:#e5d4ac;text-shadow:0 0 18px #b58c4c55}h2{color:var(--gold);font-weight:normal;letter-spacing:2px;font-size:20px}.tagline{color:#c6bdc9;font-style:italic}.panel{background:#100d15;border:1px solid #514052;border-radius:12px;padding:16px;margin:14px 0}.section-title{color:var(--gold);letter-spacing:2px;text-transform:uppercase;font-size:13px;margin:0 0 12px}.row{display:flex;gap:8px;flex-wrap:wrap}.row input{flex:1;min-width:150px}input,select{background:#09080d;color:#eee;border:1px solid #69576d;border-radius:8px;padding:12px;font:inherit}button{cursor:pointer;border:1px solid #9d8050;border-radius:8px;padding:12px 15px;background:linear-gradient(135deg,#342538,#17121d);color:#f0e4c8;font:inherit;letter-spacing:1px}button:active{transform:scale(.98)}button.primary{background:linear-gradient(135deg,#79503a,#35202d);font-weight:bold}button.danger{border-color:#804454;color:#e8b9c4}.players{display:flex;gap:7px;flex-wrap:wrap;margin-top:12px}.player-chip{border:1px solid #65566a;border-radius:30px;padding:6px 10px;color:#ddd;font-size:13px}.player-chip button{border:0;background:none;padding:0 0 0 8px;color:#d99;font-size:15px}.realm-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.realm{min-height:66px}.realm.selected{background:linear-gradient(135deg,#77583c,#392338);box-shadow:0 0 14px #c5a66a44;border-color:#e0c17c}.actions{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.actions button{padding:14px 6px}.result{min-height:175px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:20px;background:radial-gradient(ellipse,#302137,#100d15 70%);border:1px solid #8c744c;border-radius:14px}.result .who{color:var(--silver);letter-spacing:2px;font-size:13px}.result .challenge{font-size:clamp(19px,4vw,25px);line-height:1.45;margin:12px 0;color:#f0e5d0}.result .level{color:#e0bd79;letter-spacing:3px;font-size:13px}.reveal{animation:reveal .65s ease}@keyframes reveal{0%{transform:rotateY(80deg) scale(.92);opacity:.1}100%{transform:rotateY(0) scale(1);opacity:1}}.muted{color:var(--muted);font-size:13px;line-height:1.5}.rules li{margin:8px 0;line-height:1.4}.footer{text-align:center;color:#8e8394;font-size:12px;margin-top:18px;letter-spacing:1px}
-@media(max-width:480px){.frame{padding:12px}.actions{grid-template-columns:1fr 1fr}.realm-grid{grid-template-columns:1fr 1fr}}
+* { box-sizing:border-box; }
 
-/* POTUS 3D TABLETOP UPGRADE */
-.table-scene{position:relative;perspective:1200px;margin:18px 0 22px;padding:24px 12px 30px;min-height:360px;overflow:hidden;border-radius:20px;background:radial-gradient(ellipse at 50% 42%,#51402c 0,#211923 48%,#09080d 100%);border:1px solid #92774d;box-shadow:inset 0 0 55px #000,0 15px 35px #0009}
-.table-scene:before{content:"";position:absolute;inset:12px;border:1px solid #b89b6444;border-radius:14px;pointer-events:none;background:repeating-linear-gradient(35deg,transparent 0 8px,#ffffff05 9px 10px)}
-.table-scene:after{content:"✦     ☽     ✧     ☾     ✦";position:absolute;left:0;right:0;bottom:12px;text-align:center;color:#c5a66a77;letter-spacing:9px;font-size:13px;pointer-events:none}
-.table-caption{position:relative;z-index:2;text-align:center;color:#d6bd8a;font-size:10px;letter-spacing:4px;margin:0 0 18px;text-transform:uppercase}
-.tarot-stage{position:relative;z-index:2;display:flex;justify-content:center;align-items:center;min-height:270px;transform:rotateX(5deg);transform-style:preserve-3d}
-.tarot-card{position:relative;width:min(220px,66vw);height:280px;transform-style:preserve-3d;transition:transform 1.05s cubic-bezier(.2,.75,.2,1);filter:drop-shadow(0 18px 13px #000c);transform:rotateZ(-3deg) rotateY(0deg)}
-.tarot-card.is-flipped{transform:rotateZ(1deg) rotateY(180deg)}
-.tarot-face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:13px;overflow:hidden}
-.tarot-back{display:flex;align-items:center;justify-content:center;border:5px double #c5a66a;background:radial-gradient(circle,#39283d 0,#17101d 68%,#09080d 100%);box-shadow:inset 0 0 0 5px #171018,inset 0 0 25px #c5a66a44}
-.tarot-back:before{content:"";position:absolute;inset:13px;border:1px solid #c5a66a;border-radius:5px;background:repeating-linear-gradient(45deg,transparent 0 10px,#c5a66a18 11px 12px),repeating-linear-gradient(-45deg,transparent 0 10px,#c5a66a18 11px 12px)}
-.tarot-back:after{content:"☽";display:grid;place-items:center;width:100px;height:100px;border:2px solid #c5a66a;border-radius:50%;color:#e4c98e;font-size:65px;text-shadow:0 0 18px #d5ae62;box-shadow:0 0 25px #c5a66a44,inset 0 0 20px #c5a66a33}
-.tarot-front{transform:rotateY(180deg);padding:12px;border:5px double #c5a66a;background:linear-gradient(145deg,#17111c,#09080d 65%,#241927);box-shadow:inset 0 0 0 4px #241b27,inset 0 0 25px #c5a66a22;display:flex;flex-direction:column;align-items:center;justify-content:space-between;text-align:center}
-.tarot-front:before{content:"";position:absolute;inset:8px;border:1px solid #c5a66a77;border-radius:5px;pointer-events:none}
-.tarot-front .who{position:relative;z-index:1;color:#c8b8d2;letter-spacing:2px;font-size:10px;margin-top:7px;max-width:100%;overflow-wrap:anywhere}
-.tarot-front .challenge{position:relative;z-index:1;font-size:clamp(14px,3.7vw,18px);line-height:1.35;color:#f2e7d1;margin:auto 0;padding:8px 2px;max-height:175px;overflow:auto;overflow-wrap:anywhere}
-.tarot-front .level{position:relative;z-index:1;color:#e0bd79;font-size:9px;letter-spacing:2px;line-height:1.4;margin-bottom:7px}
-.card-corner{position:absolute;color:#c5a66a;font-size:15px;z-index:1}.card-corner.top{top:7px;left:9px}.card-corner.bottom{bottom:7px;right:9px;transform:rotate(180deg)}
-.table-prop{position:absolute;z-index:1;font-size:28px;opacity:.78;filter:drop-shadow(0 0 9px #c5a66a66);pointer-events:none}.table-prop.left{left:7%;top:42%}.table-prop.right{right:7%;top:38%}.table-prop.bottom{left:12%;bottom:13%;font-size:22px}
-.table-hint{position:relative;z-index:2;text-align:center;color:#a99aa9;font-size:11px;letter-spacing:1px;margin:8px 0 0}
-@media(max-width:480px){.table-scene{min-height:340px;padding:20px 8px 28px}.tarot-stage{min-height:265px}.tarot-card{height:260px;width:min(196px,64vw)}.table-prop.left{left:3%;font-size:22px}.table-prop.right{right:3%;font-size:22px}}
+body {
+  margin:0;
+  min-height:100vh;
+  background:
+    radial-gradient(ellipse at top,#38213e 0%,#17101e 48%,#08070b 100%);
+  color:#eee4f1;
+  font-family:Georgia,serif;
+  text-align:center;
+  padding:20px 14px 40px;
+}
 
+h1 {
+  font-size:48px;
+  letter-spacing:9px;
+  margin:15px 0 0;
+  color:#e5c5ef;
+  text-shadow:0 0 18px #b66bcb;
+}
+
+.subtitle {
+  letter-spacing:4px;
+  font-size:12px;
+  color:#c49bcf;
+  margin:8px 0 25px;
+}
+
+.panel {
+  max-width:540px;
+  margin:15px auto;
+  padding:18px;
+  background:rgba(15,10,20,.85);
+  border:1px solid #775181;
+  border-radius:15px;
+  box-shadow:0 0 20px #000;
+}
+
+h2 {
+  color:#d9a8e9;
+  font-size:18px;
+  letter-spacing:2px;
+}
+
+input {
+  width:100%;
+  padding:13px;
+  border-radius:8px;
+  border:1px solid #91699d;
+  background:#1b1421;
+  color:white;
+  font-size:16px;
+  margin:8px 0;
+}
+
+button {
+  padding:12px 16px;
+  margin:5px;
+  border:1px solid #a77bb5;
+  border-radius:9px;
+  background:linear-gradient(145deg,#51315d,#24172d);
+  color:white;
+  font-size:14px;
+  font-family:Georgia,serif;
+  cursor:pointer;
+  transition:.2s;
+}
+
+button:active {
+  transform:scale(.95);
+}
+
+button:hover {
+  box-shadow:0 0 12px #c17bd7;
+}
+
+.selected {
+  background:linear-gradient(145deg,#a05eb4,#53345e);
+  border-color:#f1c7ff;
+  box-shadow:0 0 12px #a75ac0;
+}
+
+.players {
+  display:flex;
+  flex-wrap:wrap;
+  justify-content:center;
+  gap:7px;
+  margin-top:12px;
+}
+
+.player {
+  background:#38263f;
+  border:1px solid #a477b1;
+  padding:7px 12px;
+  border-radius:20px;
+  font-size:13px;
+}
+
+.realm-buttons {
+  display:flex;
+  flex-wrap:wrap;
+  justify-content:center;
+}
+
+.card-scene {
+  perspective:1000px;
+  width:260px;
+  height:370px;
+  margin:25px auto;
+}
+
+.card {
+  width:100%;
+  height:100%;
+  position:relative;
+  transform-style:preserve-3d;
+  transition:transform .85s cubic-bezier(.2,.7,.2,1);
+}
+
+.card.flipped {
+  transform:rotateY(180deg);
+}
+
+.card-face {
+  position:absolute;
+  inset:0;
+  backface-visibility:hidden;
+  border-radius:17px;
+  border:3px solid #c3a0cb;
+  box-shadow:0 0 25px #a35bb6;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+  padding:20px;
+}
+
+.card-front {
+  background:
+    repeating-linear-gradient(45deg,#25172c,#25172c 8px,#302039 8px,#302039 16px);
+}
+
+.card-back {
+  transform:rotateY(180deg);
+  background:radial-gradient(circle,#51365c,#130e19 80%);
+}
+
+.card-symbol {
+  font-size:75px;
+  color:#e2c0ed;
+  text-shadow:0 0 20px #b46dc9;
+}
+
+.card-front h2 {
+  font-size:25px;
+  letter-spacing:4px;
+}
+
+.card-back h3 {
+  color:#e3b7f0;
+  letter-spacing:2px;
+  font-size:17px;
+  margin:5px;
+}
+
+.card-back .who {
+  color:#fff;
+  font-size:22px;
+  margin:12px 0;
+}
+
+.card-back .challenge {
+  font-size:17px;
+  line-height:1.5;
+  color:#f4e8f7;
+}
+
+.card-back .level {
+  font-size:12px;
+  color:#d4a5df;
+  margin-top:18px;
+}
+
+.draw-buttons {
+  display:flex;
+  flex-wrap:wrap;
+  justify-content:center;
+  gap:5px;
+}
+
+.draw-buttons button {
+  min-width:105px;
+  font-size:16px;
+  padding:15px 12px;
+}
+
+.truth-btn { background:linear-gradient(145deg,#28566a,#142d3a); }
+.dare-btn { background:linear-gradient(145deg,#873a48,#401a29); }
+.random-btn { background:linear-gradient(145deg,#74522c,#392817); }
+.punish-btn { background:linear-gradient(145deg,#751f35,#250b15); }
+
+.message {
+  color:#d9b5e4;
+  min-height:25px;
+  font-size:14px;
+  margin:10px;
+}
+
+.small {
+  font-size:12px;
+  line-height:1.6;
+  color:#b9a8c0;
+}
+
+footer {
+  margin-top:30px;
+  color:#846b8d;
+  font-size:12px;
+}
 </style>
 </head>
-<body><main><div class="frame">
-<header><div class="sigil">✦ ☽ ✦</div><div class="eyebrow">A gathering of fate and foolishness</div><h1>POTUS</h1><h2>THE WITCH'S TABLE</h2><p class="tagline">Choose your realm. Draw your fate.</p><div class="eyebrow">The cards have been waiting...</div></header>
-<section class="panel"><p class="section-title">I · Summon the players</p><div class="row"><input id="playerInput" maxlength="24" placeholder="Enter a player's name"><button class="primary" id="addPlayer">ADD PLAYER</button></div><div class="players" id="players"></div><p class="muted">Add at least one player. Names stay on this device only while this page is open.</p></section>
-<section class="panel"><p class="section-title">II · Choose a realm</p><div class="realm-grid" id="realms"><button class="realm selected" data-realm="Luxury">♛ LUXURY</button><button class="realm" data-realm="Street">⚑ STREET</button><button class="realm" data-realm="Savage">☠ SAVAGE</button><button class="realm" data-realm="Couples">♡ COUPLES</button><button class="realm" data-realm="Adult Humour">♜ ADULT HUMOUR</button></div></section>
-<section class="panel"><p class="section-title">III · Draw from the deck</p><div class="actions"><button class="primary" id="truthBtn">TRUTH</button><button class="primary" id="dareBtn">DARE</button><button id="randomBtn">RANDOM</button></div><div style="height:10px"></div><button class="danger" id="punishmentBtn" style="width:100%">☠ ENTER THE PUNISHMENT CHAMBER ☠</button></section>
-<section class="table-scene" aria-label="Three-dimensional tarot table">
-<p class="table-caption">✦ THE WITCH'S TABLE · DRAW YOUR FATE ✦</p>
-<div class="table-prop left">🕯️</div><div class="table-prop right">💎</div><div class="table-prop bottom">☠</div>
-<div class="tarot-stage"><div class="tarot-card" id="tarotCard">
-<div class="tarot-face tarot-back" aria-label="Face-down tarot card"></div>
-<div class="tarot-face tarot-front" aria-live="polite"><span class="card-corner top">✦</span><div class="who" id="resultWho">THE WITCH IS WATCHING</div><div class="challenge" id="resultChallenge">Add your players, choose a realm, and draw a card.</div><div class="level" id="resultLevel">✦ YOUR FATE AWAITS ✦</div><span class="card-corner bottom">✦</span></div>
-</div></div><p class="table-hint">THE DECK IS SHUFFLED · THE FATE IS YOURS</p>
-</section>
-<section class="panel rules"><p class="section-title">IV · The Witch's rules</p><ol><li>Add everyone who has freely agreed to play.</li><li>Choose a realm. The active player is selected at random for each draw.</li><li>Choose Truth, Dare, or Random. The Witch reveals a fresh card.</li><li>Enter the Punishment Chamber when a player passes or when the group chooses a penalty. The Witch secretly chooses one of four difficulty levels.</li><li>Every player may pass, swap, or modify any card without having to explain why. No penalty for using a boundary.</li><li>No dangerous stunts, unwanted touching, pressure to drink, illegal activity, or sharing private information.</li><li>For Couples, every person involved must be an adult and freely consent. A card is never permission to touch or escalate.</li><li>Keep the game playful. Stop immediately if anyone feels uncomfortable.</li></ol><p class="muted">The game does not require alcohol. Water and non-alcoholic drinks are welcome. Never drive after drinking.</p></section>
-<div class="footer">✦ POTUS · THE WITCH'S TABLE · PLAY WITH CARE ✦</div>
-</div></main><script>
-const dares = {
-Luxury: [
-"Give a 30-second speech as if accepting an award for being fabulous.","Describe your dream mansion like a luxury property presenter.","Walk across the room like it is a fashion runway.","Invent a ridiculous five-star service and advertise it.","Speak like a royal for the next two turns.","Give the player on your left an extravagant title.","Pretend to review an imaginary designer handbag.","Create a luxury perfume name for the person opposite you.","Deliver a dramatic toast to the group.","Show your most elegant imaginary champagne-pour pose.","Sell an ordinary object as a priceless antique.","Describe your breakfast as a celebrity chef.","Do a slow-motion red-carpet entrance.","Invent a royal family motto for this group.","Give a 20-second motivational speech to a houseplant or object.","Pose for three imaginary paparazzi photographs.","Name a yacht and explain its ridiculous features.","Speak in a posh accent until your next turn.","Pretend to be a celebrity being interviewed about a scandal involving biscuits.","Create a luxury holiday advert using only gestures.","Give someone a compliment fit for royalty.","Act out ordering the world's most expensive cup of tea.","Describe your outfit as if it belongs in a museum.","Invent a ridiculous royal law and announce it.","Do your best graceful ballroom turn.","Explain why your favourite snack is a luxury delicacy.","Make a dramatic entrance, leave, then enter again more dramatically.","Pretend to auction an invisible diamond.","Give the group a weather forecast from your private island.","Create a new luxury brand using your initials.","Act like a personal assistant who has had a very long day.","Describe an ordinary chair as a throne.","Give a 15-second acceptance speech for winning Best Room Enterer.","Demonstrate how a royal waves to their people.","Invent a five-course menu made entirely of snacks.","Pretend to be a hotel concierge welcoming the group.","Give a dramatic review of the nearest wall.","Create a slogan for your imaginary palace.","Teach the group a fancy way to say hello.","End your turn with a royal bow."
-],
-Street: [
-"Rap for 20 seconds about the nearest object.","Invent a street nickname for yourself and explain it.","Do your best victory dance for 15 seconds.","Tell a harmless story like you are narrating a crime documentary.","Make up a catchy slogan for your neighbourhood.","Freestyle a rhyme using three words chosen by the group.","Walk like you are entering a boxing ring.","Give a dramatic sports commentary about someone sipping water.","Create a handshake with a willing player.","Act like a taxi driver giving a tour of the room.","Make a beat using only safe hand taps.","Deliver a 20-second hype speech to the group.","Pretend to sell the group a very questionable pair of shoes.","Invent a dance move and give it a name.","Speak like a radio DJ until your next turn.","Give yourself a harmless wrestling entrance name.","Describe your day like a dramatic rap battle intro.","Do a slow-motion celebration after scoring an imaginary goal.","Make up a two-line chant for the group.","Act out being caught in a sudden rainstorm.","Give a weather report in a tough movie-trailer voice.","Pretend the floor is a runway in a music video.","Create a nickname for the player on your right, with their approval.","Freestyle a short rhyme about the word POTUS.","Show your best harmless superhero landing pose.","Announce the next round like a boxing announcer.","Invent a dance move that uses only your shoulders.","Tell a funny made-up excuse for being late.","Act like a famous chef reviewing street food.","Give a motivational speech to an imaginary team.","Pretend to negotiate the price of an invisible bicycle.","Make a beatbox sound for ten seconds.","Describe the room like it is your hometown.","Do a dramatic slow-motion walk to the door and back.","Create a three-word motto for the group.","Act like a sports commentator watching someone blink.","Make up a short song about your favourite snack.","Give the group a playful team name.","Perform your best friendly villain laugh.","Finish with a confident fist pump."
-],
-Savage: [
-"Roast your own fashion choices in a playful 15-second monologue.","Give yourself a brutally honest but kind movie review.","Let the group choose a silly word you must use in every sentence for one round.","Do your most dramatic eye-roll at an imaginary inconvenience.","Give a fake apology to a chair for ignoring it.","Act like a diva whose snack order is wrong.","Describe your worst dance move as if it is a talent.","Deliver a playful acceptance speech for being the group's biggest drama queen.","Invent a harmless scandal about an imaginary celebrity.","Do your best unimpressed face for five seconds.","Give the player opposite you a funny fictional award they approve.","Pretend to be a judge on a ridiculous talent show.","Explain why you should be banned from choosing the music, dramatically.","Make a dramatic confession about stealing the last biscuit—imaginary only.","Act like you have just read the most shocking group chat message (invented).", "Give a 20-second villain monologue about a missing sock.","Describe your last meal like it personally betrayed you.","Do a soap-opera reaction to someone saying 'okay'.","Invent a ridiculous excuse for your imaginary bad reputation.","Speak in dramatic whispers for one round.","Give your own ego a playful performance review.","Pretend to fire yourself from an imaginary job.","Show three levels of fake shock.","Make a dramatic speech defending your right to nap.","Act like a celebrity who refuses to answer questions about pizza.","Give a playful roast of your own phone habits.","Invent a ridiculous rumour about an imaginary royal pet.","Perform a 10-second tantrum about a broken pencil.","Give the group a warning about your imaginary superpower.","Act like a reality-show contestant explaining a harmless misunderstanding.","Describe yourself as a limited-edition collectible.","Make a dramatic exit, then return because you forgot your imaginary crown.","Give an over-the-top review of your own laugh.","Pretend to be offended by an imaginary compliment.","Deliver a fake courtroom defence for eating the last snack.","Do your best 'I told you so' face.","Invent a ridiculous headline about yourself.","Give a playful acceptance speech for Most Likely to Cause a Scene.","Act like a strict teacher explaining how to fold a napkin.","Finish with a theatrical bow and say, 'You're welcome.'"
-],
-Couples: [
-"Give a 20-second flirty movie-trailer introduction to your partner, if they agree.","Whisper a sweet compliment to your partner, or say it aloud if preferred.","Recreate your first impression of your partner (keep it kind).","Hold eye contact with your partner for ten seconds, only if both want to.","Give your partner a playful nickname and ask if they approve.","Describe your partner as a cocktail or mocktail without naming the drink.","Deliver your smoothest fictional pickup line to a willing adult player.","Share a favourite date-night idea you would both enjoy.","Do a slow dance together for 15 seconds, if both consent; otherwise perform solo.","Give your partner a dramatic compliment like a romance-novel narrator.","Let your partner choose a song for your 10-second dance.","Recreate a romantic scene using only facial expressions.","Tell the group one quality you find attractive in a consenting partner.","Give your partner a hand kiss only if they explicitly agree; otherwise mime it.","Invent a cheeky but respectful secret-agent code name for your partner.","Describe your ideal romantic getaway in three sentences.","Deliver a playful 'come hither' movie glance to a consenting partner or the camera.","Say three things that make a date feel special to you.","Act out asking someone on a very over-the-top first date.","Give your partner a 15-second shoulder shimmy dance—no touching required.","Tell a funny, affectionate story about a date or shared moment, if both are comfortable.","Choose a romantic song and sing one short, non-lyrical-style line of your own invention.","Give your partner a compliment about their style.","Pretend to be a dating-show host introducing your partner.","Share a harmless fantasy date setting—Paris, a beach, a castle, or somewhere imaginary.","Do a playful runway walk toward your partner, stopping at a comfortable distance.","Ask your partner a flirty question they can freely pass on.","Invent a cheeky title for your shared love story.","Show your best smouldering model pose for five seconds.","Give your partner a choice of a compliment, a dance, or a silly serenade.","Describe your partner's laugh as if it were a rare treasure.","Create a 10-second romantic advert for a fictional perfume together.","Say what makes you feel appreciated in a relationship.","Pretend to propose with an imaginary ring in a dramatic soap-opera scene.","Share one small romantic gesture you would love to receive.","Do a playful synchronized pose together, only if both want to.","Tell your partner a cheeky but respectful compliment about their confidence.","Create a private couple-team name together, if both agree.","Give a dramatic kiss-blowing performance from a comfortable distance.","Finish by saying one thing you appreciate about the people playing."
-],
-"Adult Humour": [
-"Tell your funniest clean-ish double-entendre joke.","Invent a ridiculous name for a fictional adult dating app.","Describe your flirting style as a warning label.","Act out a person trying very hard to look seductive while sneezing.","Give a dramatic review of your own romantic skills, fictional or real.","Make up a cheeky slogan for a pillow.","Deliver a terrible pickup line with complete confidence.","Describe a date that went wrong without naming real people.","Invent a silly euphemism for going to bed early.","Show your best 'I look irresistible' pose, then ruin it with a silly face.","Make a 15-second advert for breath mints as if they were magical.","Tell a harmless embarrassing dating mishap, or invent one.","Act like a flirt who has forgotten every word.","Invent a cheeky name for a romance novel about two potatoes.","Give the group a lesson in the art of a confident wink.","Create a fake perfume advert called Midnight Trouble.","Describe your ideal fictional date using only food metaphors.","Do a dramatic soap-opera gasp at the word 'romance'.","Make up a cheeky but respectful compliment.","Pretend to be a dating coach whose advice is completely ridiculous.","Invent a warning label for your own flirting style.","Sing a made-up two-line song about bad dates.","Act out someone trying to send a flirty text with autocorrect fighting back.","Give a weather forecast for a fictional heatwave of embarrassment.","Invent a silly name for a romantic dance move.","Describe a candlelit dinner where everything goes hilariously wrong.","Do your best dramatic eyebrow raise.","Make up a fake headline about a disastrous first date.","Explain why a snack is your true soulmate.","Perform a 10-second slow-motion hair flip or imaginary hair flip.","Give a cheeky toast to good decisions and better stories.","Invent a fictional dating-show catchphrase.","Pretend to be a romance novelist describing someone entering a room.","Make a playful confession about your most awkward flirting moment, or pass.","Act out a person trying to be mysterious but tripping over a cushion—without actually falling.","Create a cheeky nickname for the group's imaginary love guru.","Give a dramatic reading of an imaginary love letter to pizza.","Show your best 'caught being charming' expression.","Invent a ridiculous romantic holiday and its traditions.","Finish with a confident wink or a theatrical salute."
-]
-};
+
+<body>
+
+<h1>POTUS</h1>
+<div class="subtitle">THE WITCH'S TABLE</div>
+
+<div class="panel">
+  <h2>✦ SUMMON YOUR PLAYERS ✦</h2>
+
+  <input id="playerInput"
+    placeholder="Enter player names, separated by commas">
+
+  <button onclick="addPlayers()">ADD PLAYERS</button>
+  <button onclick="clearPlayers()">CLEAR PLAYERS</button>
+
+  <div class="players" id="playerList"></div>
+  <p class="small" id="playerCount">No players summoned.</p>
+</div>
+
+<div class="panel">
+  <h2>✦ CHOOSE YOUR REALM ✦</h2>
+
+  <div class="realm-buttons">
+    <button class="selected" onclick="selectRealm('Luxury',this)">♛ LUXURY</button>
+    <button onclick="selectRealm('Street',this)">♠ STREET</button>
+    <button onclick="selectRealm('Savage',this)">☠ SAVAGE</button>
+    <button onclick="selectRealm('Couples',this)">♥ COUPLES</button>
+    <button onclick="selectRealm('Adult Humour',this)">🍷 ADULT HUMOUR</button>
+  </div>
+
+  <p class="small" id="realmDisplay">Current realm: LUXURY</p>
+</div>
+
+<div class="panel">
+  <h2>✦ THE CARD CHAMBER ✦</h2>
+
+  <div class="card-scene">
+    <div class="card" id="gameCard">
+
+      <div class="card-face card-front">
+        <div class="card-symbol">☠</div>
+        <h2>POTUS</h2>
+        <p>THE WITCH'S TABLE</p>
+        <p class="small">Draw your fate...</p>
+      </div>
+
+      <div class="card-face card-back">
+        <h3 id="resultType">THE WITCH IS WATCHING</h3>
+        <div class="who" id="resultWho">YOUR FATE AWAITS</div>
+        <div class="challenge" id="resultChallenge">
+          Add players and draw a card.
+        </div>
+        <div class="level" id="resultLevel">✦ POTUS ✦</div>
+      </div>
+
+    </div>
+  </div>
+
+  <div class="draw-buttons">
+    <button class="truth-btn" onclick="draw('TRUTH')">TRUTH</button>
+    <button class="dare-btn" onclick="draw('DARE')">DARE</button>
+    <button class="random-btn" onclick="draw('RANDOM')">RANDOM</button>
+  </div>
+
+  <p class="message" id="gameMessage">
+    The cards are waiting...
+  </p>
+</div>
+
+<div class="panel">
+  <h2>☠ THE PUNISHMENT CHAMBER ☠</h2>
+  <p class="small">For those who refuse their fate!</p>
+  <button class="punish-btn" onclick="punishment()">
+    DRAW PUNISHMENT
+  </button>
+</div>
+
+<div class="panel">
+  <h2>✦ THE ANCIENT RULES ✦</h2>
+  <p class="small">
+    1. Add all players before beginning.<br>
+    2. Choose your realm.<br>
+    3. Draw Truth, Dare or Random.<br>
+    4. Complete the challenge or draw a punishment.<br>
+    5. Everyone can pass on a challenge without pressure.<br>
+    6. Have fun and respect each other.
+  </p>
+</div>
+
+<footer>
+  POTUS · THE WITCH'S TABLE · ENTER AT YOUR OWN RISK
+</footer>
+
+<script>
+
+let players = [];
+let playerIndex = 0;
+let selectedRealm = "Luxury";
+let lastCard = null;
 
 const truths = [
-"What harmless habit would your friends recognise immediately?","What is a song you secretly love?","What is your most ridiculous fear?","What is one thing you are surprisingly good at?","What is the funniest thing you believed as a child?","What is your dream holiday destination?","What small thing instantly improves your mood?","What is your most-used emoji and why?","What is a food you could happily eat every week?","What is your funniest fashion phase?"
+  "What is your most embarrassing secret?",
+  "Who was your first crush?",
+  "What is the biggest lie you have ever told?",
+  "Have you ever had a secret crush on someone here?",
+  "What is your biggest guilty pleasure?",
+  "What is something you have never told your friends?",
+  "What is the strangest thing you have ever done?",
+  "What is your biggest fear?",
+  "What is your most awkward date story?",
+  "Who in this room knows you best?",
+  "What is the funniest mistake you have made?",
+  "What is one thing you wish people knew about you?",
+  "Have you ever pretended to like a gift?",
+  "What is your most ridiculous habit?",
+  "What is the boldest thing you have ever done?",
+  "What is one thing you would change about your past?",
+  "Have you ever sent a message to the wrong person?",
+  "What is your secret talent?",
+  "Who here would you trust with your biggest secret?",
+  "What is the strangest dream you remember?"
 ];
 
-const punishmentLevels = {
-"UNPLEASANT": ["Speak in a dramatic royal voice for the next round.","Do a ridiculous dance for 15 seconds.","Sing a chorus chosen by the group (you may choose another song).","Give yourself a funny title for the rest of the game.","Perform your best evil villain laugh.","Give everyone a dramatic weather report.","Talk like a robot until your next turn.","Do a runway walk and pose.","Narrate your next sip of water like a sports event.","Give a 20-second speech about a spoon.","Make up a new greeting and use it twice.","Speak only in questions until your next turn.","Do five dramatic shoulder shrugs.","Pretend to host a cooking show about ice cubes.","Give the group a silly team motto.","Mime brushing your hair like a celebrity.","Invent a royal title for the player on your left.","Do a dramatic slow-motion turn.","Make up a short jingle about the room.","End your next turn with a bow."],
-"CRUEL": ["Let the group choose a harmless word you must include in every sentence for two rounds.","Perform a 30-second dramatic monologue about a lost sock.","Give a serious motivational speech to an empty chair.","Do your best opera version of 'Happy Birthday' (or invent a tune).","Act like a confused tourist asking the room for directions.","Give a fake acceptance speech for a ridiculous award.","Speak like a news reporter until your next turn.","Create and perform a 15-second dance routine.","Describe the player opposite you as a mythical creature, kindly.","Do three different celebrity-style poses.","Pretend to be a strict judge scoring everyone's imaginary talent.","Make up a tongue twister and say it three times.","Give a dramatic apology to a cushion.","Act out a soap-opera scene with an imaginary phone call.","Invent a ridiculous advert for your shoe.","Do a silent movie scene about missing snacks.","Give a 30-second tour of the room as a royal palace.","Try to make the group laugh using only facial expressions.","Speak in rhyme for one full turn.","Create a new dance move and teach it to the group.","Pretend to be a celebrity avoiding questions about vegetables.","Give a theatrical reading of a snack wrapper (imaginary if none nearby).","Do a dramatic entrance and exit twice.","Invent a harmless rumour about an imaginary ghost.","Make a beat using gentle hand taps for 15 seconds."],
-"WICKED": ["Perform a one-minute talent show using an ordinary object as your prop.","Let the group pick a harmless character voice for your next two turns.","Give a passionate debate defending pineapple on pizza.","Act out a full movie trailer about your missing shoe.","Create a 20-second commercial for the least exciting object nearby.","Do a dramatic dance battle against an imaginary opponent.","Tell a completely invented story using five words chosen by the group.","Give everyone a fictional royal title and announce them.","Perform a scene where you are a detective investigating a biscuit theft.","Speak like a sports commentator for the next two turns.","Do a dramatic reading of the rules as if they are ancient prophecy.","Invent a new national anthem for this room and sing it.","Give a 45-second lecture on why naps are important.","Mime being trapped in an invisible box, safely and without strain.","Act like a game-show host and introduce the next player.","Perform three different exaggerated laugh styles.","Make up a short rap about the person who picked this level.","Give a heartfelt apology to an imaginary houseplant.","Pretend to be a royal chef reviewing tap water.","Create a new handshake with a willing player or mime it solo.","Tell a story in which every sentence begins with 'Behold'.","Do a 30-second interpretive dance about Monday morning.","Act like a villain whose only plan is to hide the remote.","Give a dramatic weather report for an imaginary planet.","Teach the group a ridiculous two-step dance."],
-"ABSOLUTELY FORBIDDEN": ["Perform a full 60-second one-person soap opera about a missing snack.","Give a dramatic TED-style talk titled 'The Case for More Naps'.","Invent a new language and speak it for 30 seconds, then translate it.","Create a three-part dance routine and perform it twice.","Host a fake awards ceremony and present three imaginary awards.","Act out a whole restaurant visit, playing waiter and customer.","Give a 60-second villain speech about a harmless household object.","Perform a dramatic reading of an imaginary breakup letter to your alarm clock.","Make up a theme song for every player and sing a line for each.","Do a full runway show with three different model characters.","Give a royal decree containing five ridiculous rules for the room.","Tell a spontaneous story with ten words chosen by the group.","Pretend to be a tour guide showing visitors around an imaginary haunted castle.","Perform a musical about a rebellious potato for 45 seconds.","Give a 60-second courtroom defence for stealing the last biscuit.","Create a fake documentary narration about the group's behaviour.","Do a dramatic character transformation from shy librarian to rock star.","Teach the group a silly dance and lead one practice round.","Give an acceptance speech in three different accents (respectfully).","Act out a full weather emergency report for a forecast of flying cupcakes.","Perform a silent film scene with a beginning, middle, and end.","Invent a ridiculous product and pitch it for 45 seconds.","Give a 60-second inspirational speech to your own reflection.","Play both sides of an argument about whether socks have feelings.","Create a five-line poem about the Witch's Table and recite it dramatically.","Act out a dramatic reality-show elimination of an imaginary object.","Perform a one-minute talent show finale of your own invention.","Give each player a playful superhero identity and power.","Narrate your next ordinary action like an epic fantasy battle.","Finish with a grand bow and announce: 'The Witch has been entertained.'"]
-};let players=[];let selectedRealm='Luxury';let lastPlayer='';
-const $=id=>document.getElementById(id);
+const dares = {
+  "Luxury": [
+    "Give everyone your most royal greeting.",
+    "Walk across the room like royalty.",
+    "Speak in a fancy accent for two rounds.",
+    "Give someone a dramatic compliment.",
+    "Pretend you are accepting an award.",
+    "Do your best luxury fashion runway walk.",
+    "Describe your dream mansion in 30 seconds.",
+    "Give a dramatic royal speech.",
+    "Strike your most glamorous photograph pose.",
+    "Act like a celebrity being interviewed."
+  ],
 
-function randomItem(list){
-  return list[Math.floor(Math.random()*list.length)];
+  "Street": [
+    "Do your best dance move for 15 seconds.",
+    "Rap about the person on your left.",
+    "Imitate a famous celebrity.",
+    "Make up a street nickname for yourself.",
+    "Do your best victory celebration.",
+    "Speak in a dramatic action-movie voice.",
+    "Invent a handshake with another player.",
+    "Show your best serious face for 20 seconds.",
+    "Tell a joke without laughing.",
+    "Pretend you are a famous rapper."
+  ],
+
+  "Savage": [
+    "Roast yourself in one sentence.",
+    "Give the player opposite you a funny nickname.",
+    "Let the group choose your next dramatic pose.",
+    "Describe yourself using only three words.",
+    "Give your best evil villain laugh.",
+    "Act like you are dramatically offended.",
+    "Deliver a fake breakup speech to a chair.",
+    "Make a ridiculous confession about your socks.",
+    "Give someone a brutally honest but kind compliment.",
+    "Perform your most dramatic eye roll."
+  ],
+
+  "Couples": [
+    "Describe your ideal romantic date.",
+    "Give someone a sincere compliment.",
+    "Recreate a romantic movie scene.",
+    "Describe your perfect partner in five words.",
+    "Share your favourite relationship memory.",
+    "Give your best romantic movie speech.",
+    "Describe your dream holiday together.",
+    "Say something sweet to someone you care about.",
+    "Act out a dramatic romantic reunion.",
+    "Explain what makes someone attractive to you."
+  ],
+
+  "Adult Humour": [
+    "Tell your funniest embarrassing adult-life story.",
+    "Make a cheeky joke without using swear words.",
+    "Describe your worst flirting attempt.",
+    "Give your best terrible pickup line.",
+    "Explain your most awkward romantic moment.",
+    "Act like you are flirting with an imaginary person.",
+    "Tell the group your funniest double entendre.",
+    "Describe your ideal evening out.",
+    "Give a dramatic soap-opera kiss scene to the air.",
+    "Invent the worst dating profile ever."
+  ]
+};
+
+const punishments = [
+  "Perform a dramatic villain laugh.",
+  "Sing the chorus of a song.",
+  "Dance for 20 seconds.",
+  "Tell everyone a funny story.",
+  "Speak like a robot for two rounds.",
+  "Do your best celebrity impression.",
+  "Give everyone a compliment.",
+  "Perform a dramatic movie death scene.",
+  "Make up a poem about the group.",
+  "Do your best runway walk."
+];
+
+function randomItem(array) {
+  if (!Array.isArray(array) || array.length === 0) return null;
+  return array[Math.floor(Math.random() * array.length)];
 }
 
-function renderPlayers(){
-  $('players').innerHTML='';
-  players.forEach((name,i)=>{
-    const chip=document.createElement('span');
-    chip.className='player-chip';
-    chip.textContent=name+' ';
+function addPlayers() {
+  const input = document.getElementById("playerInput");
+  const names = input.value.split(",")
+    .map(name => name.trim())
+    .filter(name => name.length > 0);
 
-    const remove=document.createElement('button');
-    remove.type='button';
-    remove.textContent='×';
-    remove.setAttribute('aria-label','Remove '+name);
-
-    remove.onclick=()=>{
-      players.splice(i,1);
-      renderPlayers();
-    };
-
-    chip.appendChild(remove);
-    $('players').appendChild(chip);
-  });
-}
-
-function addPlayer(){
-  const name=$('playerInput').value.trim();
-
-  if(!name)return;
-
-  if(players.some(p=>p.toLowerCase()===name.toLowerCase())){
-    alert('That player is already in the circle.');
+  if (names.length === 0) {
+    alert("Please enter at least one player name.");
     return;
   }
 
-  players.push(name);
-  $('playerInput').value='';
-  renderPlayers();
+  names.forEach(name => {
+    if (!players.some(p => p.toLowerCase() === name.toLowerCase())) {
+      players.push(name);
+    }
+  });
+
+  input.value = "";
+  playerIndex = 0;
+  updatePlayers();
 }
 
-function choosePlayer(){
-  if(!players.length){
-    alert('Summon at least one player first.');
-    return null;
-  }
+function updatePlayers() {
+  const list = document.getElementById("playerList");
+  list.innerHTML = "";
 
-  let options=players;
+  players.forEach(name => {
+    const tag = document.createElement("span");
+    tag.className = "player";
+    tag.textContent = name;
+    list.appendChild(tag);
+  });
 
-  if(players.length>1 && lastPlayer){
-    options=players.filter(p=>p!==lastPlayer);
-  }
-
-  const chosen=randomItem(options);
-  lastPlayer=chosen;
-  return chosen;
+  document.getElementById("playerCount").textContent =
+    players.length + (players.length === 1 ? " player summoned." : " players summoned.");
 }
 
-function reveal(who,challenge,level='THE CARDS HAVE SPOKEN'){
-  $('resultWho').textContent=who.toUpperCase();
-  $('resultChallenge').textContent=challenge;
-  $('resultLevel').textContent=level;
+function clearPlayers() {
+  players = [];
+  playerIndex = 0;
+  updatePlayers();
+  document.getElementById("gameMessage").textContent =
+    "All players have left the table.";
+}
 
-  const card=$('tarotCard');
+function choosePlayer() {
+  if (players.length === 0) return null;
 
-  card.classList.remove('is-flipped');
+  const player = players[playerIndex % players.length];
+  playerIndex++;
+
+  return player;
+}
+
+function selectRealm(realm, button) {
+  selectedRealm = realm;
+
+  document.querySelectorAll(".realm-buttons button")
+    .forEach(b => b.classList.remove("selected"));
+
+  button.classList.add("selected");
+
+  document.getElementById("realmDisplay").textContent =
+    "Current realm: " + realm.toUpperCase();
+
+  document.getElementById("gameMessage").textContent =
+    "You have entered the " + realm + " realm.";
+}
+
+function reveal(player, challenge, label) {
+  if (!challenge) {
+    alert("No challenge was found!");
+    return;
+  }
+
+  const card = document.getElementById("gameCard");
+
+  card.classList.remove("flipped");
+
+  document.getElementById("resultType").textContent = label;
+  document.getElementById("resultWho").textContent = player;
+  document.getElementById("resultChallenge").textContent = challenge;
+  document.getElementById("resultLevel").textContent =
+    "✦ YOUR FATE HAS BEEN REVEALED ✦";
+
   void card.offsetWidth;
 
-  window.setTimeout(()=>{
-    card.classList.add('is-flipped');
-  },180);
+  card.classList.add("flipped");
+
+  document.getElementById("gameMessage").textContent =
+    player + ", the Witch has chosen you!";
 }
 
-function draw(kind){
-  const player = choosePlayer();
-
-  if (!player) {
+function draw(kind) {
+  if (players.length === 0) {
     alert("Summon players first!");
     return;
   }
@@ -170,103 +542,48 @@ function draw(kind){
     type = Math.random() < 0.5 ? "TRUTH" : "DARE";
   }
 
-  let card;
+  let challenge;
 
   if (type === "TRUTH") {
-    card = randomItem(truths);
+    challenge = randomItem(truths);
   } else {
-    card = randomItem(dares[selectedRealm]);
+    challenge = randomItem(dares[selectedRealm]);
   }
 
-  if (!card) {
-    alert("No challenges found! Check your Truth and Dare lists.");
+  if (!challenge) {
+    alert("No challenge found. Please check the challenge list.");
     return;
   }
 
-  reveal(
-    player,
-    card,
-    selectedRealm.toUpperCase() + " · " + type
-  );
-}
-
-function draw(kind){
-  const player=choosePlayer();
-
-  if(!player)return;
-
-  let type=kind;
-
-  if(kind==='RANDOM'){
-    type=Math.random()<.5?'TRUTH':'DARE';
-  }
-
-  let card=type==='TRUTH'
-    ?randomItem(truths)
-    :randomItem(dares[selectedRealm]);
-
-  reveal(
-    player,
-    card,
-    selectedRealm.toUpperCase()+' · '+type
-  );
-}
-
-function punishment(){
-  const player=choosePlayer();
-
-  if(!player)return;
-
-  const level=randomItem(Object.keys(punishmentLevels));
-  const challenge=randomItem(punishmentLevels[level]);
+  const player = choosePlayer();
 
   reveal(
     player,
     challenge,
-    '☠ THE WITCH CHOSE: '+level+' ☠'
+    selectedRealm.toUpperCase() + " · " + type
   );
 }
 
-// BUTTON CONNECTIONS
+function punishment() {
+  if (players.length === 0) {
+    alert("Summon players first!");
+    return;
+  }
 
-$('addPlayer').addEventListener('click',addPlayer);
+  const player = choosePlayer();
+  const challenge = randomItem(punishments);
 
-$('playerInput').addEventListener('keydown',e=>{
-  if(e.key==='Enter')addPlayer();
-});
+  reveal(
+    player,
+    challenge,
+    "☠ THE PUNISHMENT CHAMBER ☠"
+  );
 
-$('truthBtn').addEventListener('click',()=>{
-  draw('TRUTH');
-});
-
-$('dareBtn').addEventListener('click',()=>{
-  draw('DARE');
-});
-
-$('randomBtn').addEventListener('click',()=>{
-  draw('RANDOM');
-});
-
-$('punishmentBtn').addEventListener('click',punishment);
-
-// REALM SELECTION
-
-document.querySelectorAll('.realm').forEach(btn=>
-  btn.addEventListener('click',()=>{
-    selectedRealm=btn.dataset.realm;
-
-    document.querySelectorAll('.realm').forEach(b=>
-      b.classList.toggle('selected',b===btn)
-    );
-
-    reveal(
-      'THE WITCH IS WATCHING',
-      'The '+selectedRealm+' realm is open. Draw your card when ready.',
-      'REALM SELECTED'
-    );
-  })
-);
+  document.getElementById("gameMessage").textContent =
+    player + " has entered the Punishment Chamber!";
+}
 
 </script>
+
 </body>
 </html>
