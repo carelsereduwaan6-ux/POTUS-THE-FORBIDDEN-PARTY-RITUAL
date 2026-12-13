@@ -1,16 +1,22 @@
 {
-  "name": "POTUS - The Forbidden Party Ritual",
+  "name": "POTUS - The Witch's Table",
   "short_name": "POTUS",
-  "description": "A dark and mysterious party game.",
+  "description": "The Roman Imperial Edition of POTUS.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
   "orientation": "portrait",
-  "background_color": "#080808",
-  "theme_color": "#080808",
+  "background_color": "#071b16",
+  "theme_color": "#071b16",
   "icons": [
     {
-      "src": "./file_00000000aa40820ea8b55a38f2980a2a.png",
+      "src": "./potus-icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./potus-icon-512.png",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "any"
