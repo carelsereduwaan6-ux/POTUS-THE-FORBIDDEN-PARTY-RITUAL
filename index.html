@@ -1,158 +1,265 @@
 
 <!DOCTYPE html>
 <html lang="en">
-  <style>
-.app-logo {
-  text-align: center;
-  margin: 20px auto;
-}
-
-.app-logo img {
-  width: 150px;
-  height: auto;
-  object-fit: contain;
-  filter: drop-shadow(0 0 12px silver);
-}
-  </style>
-<head><link rel="manifest" href="./manifest.json">
-<meta name="theme-color" content="#080808">
+<head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#100e10">
-<title>POTUS - The Forbidden Party Ritual</title>
+<meta name="theme-color" content="#080709">
+<link rel="manifest" href="./manifest.json">
+<title>POTUS - The Witch's Table</title>
 
 <style>
-* { box-sizing:border-box; }
+* { box-sizing: border-box; }
 
 body {
-  margin:0;
-  padding:20px 14px 40px;
+  margin: 0;
+  padding: 18px 13px 40px;
+  min-height: 100vh;
   background:
-    radial-gradient(ellipse at top, #29202d 0%, #100e10 48%, #080809 100%);
-  color:#c4b9a6;
-  font-family:Georgia,serif;
-  text-align:center;
-  min-height:100vh;
+    radial-gradient(ellipse at 50% 5%, #34232c 0%, transparent 48%),
+    linear-gradient(160deg, #100d11, #080709 70%);
+  color: #c5b9ae;
+  font-family: Georgia, serif;
+  text-align: center;
 }
 
-.container { max-width:520px; margin:auto; }
+.container {
+  max-width: 520px;
+  margin: auto;
+}
 
 header {
-  border:1px solid #514333;
-  padding:25px 12px;
-  margin-bottom:20px;
-  background:rgba(10,9,10,.85);
-  box-shadow:0 0 25px #000;
+  padding: 25px 12px;
+  margin-bottom: 20px;
+  border: 1px solid #79604a;
+  background: rgba(12,10,13,.94);
+  box-shadow: 0 0 35px #000;
+  position: relative;
 }
 
-.symbol { color:#79617f; font-size:35px; }
+.moon {
+  font-size: 38px;
+  color: #c3a878;
+  text-shadow: 0 0 18px #aa8c65;
+}
 
 h1 {
-  color:#a58b63;
-  font-size:43px;
-  letter-spacing:7px;
-  margin:8px 0;
-  text-shadow:2px 2px 5px #000;
+  font-size: 39px;
+  letter-spacing: 6px;
+  color: #c3a878;
+  margin: 12px 0 5px;
+  text-shadow: 0 0 14px #72513e;
 }
 
 .subtitle {
-  color:#78677d;
-  letter-spacing:3px;
-  font-size:11px;
+  color: #aa8c8c;
+  letter-spacing: 3px;
+  font-size: 10px;
+}
+
+.tagline {
+  color: #b4a08a;
+  font-style: italic;
+  font-size: 13px;
+  margin-top: 17px;
 }
 
 h2 {
-  color:#a58b63;
-  font-size:19px;
-  font-weight:normal;
-  letter-spacing:2px;
+  color: #c4a675;
+  font-weight: normal;
+  font-size: 18px;
+  letter-spacing: 2px;
 }
 
 .panel {
-  background:rgba(17,15,17,.94);
-  border:1px solid #463b32;
-  padding:18px;
-  margin:16px 0;
-  box-shadow:0 5px 18px #000;
+  background:
+    radial-gradient(ellipse at top, #241a20, #100e11 75%);
+  border: 1px solid #554335;
+  padding: 19px 15px;
+  margin: 17px 0;
+  box-shadow: 0 8px 25px #000;
 }
 
 input, select {
-  width:100%;
-  padding:13px;
-  margin:7px 0;
-  background:#171417;
-  color:#d0c4b0;
-  border:1px solid #63513e;
-  font-family:Georgia,serif;
-  font-size:16px;
+  width: 100%;
+  padding: 14px;
+  margin: 8px 0;
+  background: #171318;
+  color: #d7c8b5;
+  border: 1px solid #79634b;
+  font-family: Georgia, serif;
+  font-size: 16px;
 }
 
 button {
-  background:#302733;
-  color:#c5ad85;
-  border:1px solid #796344;
-  padding:13px 16px;
-  margin:6px 3px;
-  font-family:Georgia,serif;
-  font-size:14px;
-  letter-spacing:1px;
-  cursor:pointer;
+  background: #211a20;
+  color: #d1b68a;
+  border: 1px solid #90724f;
+  padding: 12px;
+  margin: 5px 3px;
+  font-family: Georgia, serif;
+  letter-spacing: 1px;
+  font-size: 13px;
+  cursor: pointer;
 }
 
-button:active { background:#514054; }
+button:active {
+  transform: scale(.97);
+  background: #493342;
+}
 
 button.primary {
-  width:100%;
-  background:#40303f;
-  border-color:#92745a;
-  font-size:17px;
-  padding:16px;
-  margin-top:12px;
+  width: 100%;
+  padding: 15px;
+  margin-top: 11px;
+  background: linear-gradient(135deg, #382531, #171219);
+  border: 1px solid #a48660;
+  color: #e0c99f;
+  font-size: 15px;
 }
 
 button.danger {
-  color:#bd8888;
-  border-color:#694444;
-}
-
-.player {
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  padding:9px;
-  border-bottom:1px solid #332b2b;
-  text-align:left;
-}
-
-.player button { padding:5px 9px; }
-
-#result {
-  display:none;
-  padding:22px 14px;
-  margin-top:15px;
-  border:1px solid #80664a;
-  background:#171219;
-}
-
-#result h2 { color:#b59a70; }
-
-#challenge {
-  color:#e0d4c2;
-  font-size:21px;
-  line-height:1.5;
+  color: #c18a8a;
+  border-color: #754a4a;
 }
 
 .small {
-  color:#80766c;
-  font-size:12px;
-  line-height:1.6;
+  color: #998b82;
+  font-size: 12px;
+  line-height: 1.7;
+}
+
+.player {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 4px;
+  border-bottom: 1px solid #382d30;
+  text-align: left;
+}
+
+.player button {
+  padding: 6px 9px;
+}
+
+/* THE TAROT TABLE */
+
+.tarot-table {
+  padding: 20px 12px;
+  margin: 18px 0;
+  background:
+    radial-gradient(circle, #35202b, #171019 65%, #0b090c);
+  border: 2px solid #69513e;
+  box-shadow: inset 0 0 35px #000, 0 0 22px #000;
+}
+
+.table-symbol {
+  font-size: 27px;
+  color: #b69a70;
+  margin-bottom: 10px;
+}
+
+.cards {
+  display: flex;
+  justify-content: center;
+  gap: 9px;
+  margin: 20px auto;
+}
+
+.tarot-card {
+  width: 31%;
+  max-width: 125px;
+  min-height: 175px;
+  padding: 9px 5px;
+  border: 2px solid #9b805b;
+  border-radius: 5px;
+  background: linear-gradient(145deg,#29202a,#100d12);
+  box-shadow: 0 5px 16px #000;
+  color: #c8ac7c;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: center;
+  transition: .25s;
+}
+
+.tarot-card:hover {
+  transform: translateY(-7px);
+  box-shadow: 0 0 17px #806148;
+}
+
+.tarot-card .art {
+  font-size: 43px;
+  margin: 12px 0;
+  text-shadow: 0 0 15px #ac8861;
+}
+
+.tarot-card .card-label {
+  font-size: 9px;
+  letter-spacing: 2px;
+}
+
+.card-back {
+  font-size: 36px;
+  color: #ae8a60;
+  text-shadow: 0 0 15px #a1784d;
+}
+
+.candle {
+  font-size: 25px;
+  color: #c6a36c;
+  animation: glow 2s infinite alternate;
+}
+
+@keyframes glow {
+  from { text-shadow: 0 0 5px #8d6043; }
+  to { text-shadow: 0 0 20px #f0bd76; }
+}
+
+#result {
+  display: none;
+  padding: 22px 13px;
+  margin-top: 20px;
+  border: 1px solid #a1845d;
+  background: linear-gradient(145deg,#281b25,#100d12);
+  box-shadow: 0 0 25px #000;
+}
+
+#result.reveal {
+  animation: reveal .65s ease;
+}
+
+@keyframes reveal {
+  from { opacity: 0; transform: rotateY(70deg) scale(.9); }
+  to { opacity: 1; transform: rotateY(0) scale(1); }
+}
+
+#chosen {
+  color: #e0c18a;
+  font-size: 25px;
+}
+
+#challenge {
+  color: #e0d4c7;
+  font-size: 20px;
+  line-height: 1.6;
+  padding: 10px 2px;
+}
+
+.result-symbol {
+  font-size: 35px;
+  color: #c3a16c;
+}
+
+.laws {
+  text-align: left;
 }
 
 footer {
-  color:#665b55;
-  font-size:11px;
-  margin-top:25px;
-  letter-spacing:2px;
+  margin-top: 30px;
+  color: #867064;
+  font-size: 10px;
+  letter-spacing: 2px;
 }
 </style>
 </head>
@@ -161,18 +268,42 @@ footer {
 <div class="container">
 
 <header>
-  <div class="symbol">☽ ✦ ☾</div>
+  <div class="moon">☽ ✦ ☾</div>
   <h1>POTUS</h1>
-  <div class="subtitle">THE FORBIDDEN PARTY RITUAL</div>
-  <p class="small">Truth • Dares • Secrets • Temptation</p>
+  <div class="subtitle">THE WITCH'S TABLE</div>
+  <p class="tagline">Choose your card. Discover your fate.</p>
+  <div class="candle">🕯️ &nbsp; 🔮 &nbsp; 🕯️</div>
 </header>
+
+<div class="tarot-table">
+  <div class="table-symbol">✧ THE READING TABLE ✧</div>
+  <p class="small">The cards are waiting. The spirits are listening.</p>
+  <div class="cards">
+    <div class="tarot-card">
+      <div class="card-label">THE PAST</div>
+      <div class="art">☠</div>
+      <div class="card-back">✧</div>
+    </div>
+    <div class="tarot-card">
+      <div class="card-label">THE PRESENT</div>
+      <div class="art">☽</div>
+      <div class="card-back">✧</div>
+    </div>
+    <div class="tarot-card">
+      <div class="card-label">THE FUTURE</div>
+      <div class="art">♜</div>
+      <div class="card-back">✧</div>
+    </div>
+  </div>
+  <p class="small">One card can change everything...</p>
+</div>
 
 <section class="panel">
   <h2>Ⅰ. SUMMON YOUR PLAYERS</h2>
   <input id="playerName" placeholder="Enter a player's name">
-  <button class="primary" onclick="addPlayer()">＋ ADD PLAYER</button>
+  <button class="primary" onclick="addPlayer()">✧ ADD PLAYER ✧</button>
   <div id="players">
-    <p class="small">No players have entered the ritual.</p>
+    <p class="small">No souls have entered the circle.</p>
   </div>
 </section>
 
@@ -185,40 +316,60 @@ footer {
     <option value="Couples">Couples</option>
     <option value="Adult Humour">Adult Humour</option>
   </select>
-  <p class="small">Each realm has its own secrets and challenges.</p>
+  <p class="small">Each realm holds different secrets.</p>
 </section>
 
 <section class="panel">
-  <h2>Ⅲ. THE RITUAL BEGINS</h2>
-  <p class="small">Choose your fate. The game will select a player at random.</p>
-  <button class="primary" onclick="play('Truth')">✦ REVEAL A TRUTH</button>
-  <button class="primary" onclick="play('Dare')">☠ ACCEPT A DARE</button>
-  <button class="primary" onclick="play('Random')">☽ LET FATE DECIDE ☾</button>
+  <h2>Ⅲ. DRAW YOUR FATE</h2>
+  <p class="small">The witch has prepared three paths. Choose wisely.</p>
+
+  <div class="cards">
+    <button class="tarot-card" onclick="play('Truth')">
+      <div class="card-label">CARD I</div>
+      <div class="art">🌙</div>
+      <div class="card-label">THE TRUTH</div>
+    </button>
+
+    <button class="tarot-card" onclick="play('Dare')">
+      <div class="card-label">CARD II</div>
+      <div class="art">☠</div>
+      <div class="card-label">THE DARE</div>
+    </button>
+
+    <button class="tarot-card" onclick="play('Random')">
+      <div class="card-label">CARD III</div>
+      <div class="art">🔮</div>
+      <div class="card-label">FATE</div>
+    </button>
+  </div>
 
   <div id="result">
-    <p class="subtitle">THE CHOSEN PLAYER</p>
+    <div class="result-symbol">☽ ✧ ☾</div>
+    <p class="subtitle">THE CHOSEN SOUL</p>
     <h2 id="chosen"></h2>
     <p class="subtitle" id="type"></p>
     <p id="challenge"></p>
-    <button onclick="play('Random')">ANOTHER FATE</button>
-    <button class="danger" onclick="punishment()">PUNISHMENT CHAMBER</button>
+    <div class="result-symbol">✧</div>
+    <button class="primary" onclick="play('Random')">DRAW ANOTHER CARD</button>
+    <button class="danger" onclick="punishment()">☠ PUNISHMENT CHAMBER</button>
   </div>
 </section>
 
-<section class="panel">
-  <h2>Ⅳ. THE LAWS OF POTUS</h2>
+<section class="panel laws">
+  <h2>Ⅳ. THE WITCH'S LAWS</h2>
   <p class="small">
-    1. Add everyone before beginning.<br><br>
-    2. The game chooses players randomly.<br><br>
-    3. Players may choose Truth or Dare.<br><br>
+    1. Gather at least two players before beginning.<br><br>
+    2. The cards choose a player at random.<br><br>
+    3. Choose Truth, Dare or let Fate decide.<br><br>
     4. Refusing a challenge means drawing a harmless punishment.<br><br>
-    5. No challenge may involve danger, humiliation, or unwanted contact.<br><br>
-    6. Drinking is optional. Water or a soft drink can always be used instead.<br><br>
+    5. No dangerous acts, humiliation or unwanted contact.<br><br>
+    6. Drinking is optional. Water or soft drinks are welcome.<br><br>
     7. Anyone may pass or leave the game at any time.
   </p>
 </section>
 
-<footer>✦ ENTER THE RITUAL AT YOUR OWN RISK ✦</footer>
+<footer>☽ THE CARDS HAVE BEEN WAITING FOR YOU ☾</footer>
+
 </div>
 
 <script>
@@ -326,11 +477,12 @@ function showPlayers() {
   const area = document.getElementById("players");
 
   if (!players.length) {
-    area.innerHTML = '<p class="small">No players have entered the ritual.</p>';
+    area.innerHTML = '<p class="small">No souls have entered the circle.</p>';
     return;
   }
 
   area.innerHTML = "";
+
   players.forEach((name, index) => {
     const row = document.createElement("div");
     row.className = "player";
@@ -355,35 +507,45 @@ function randomItem(items) {
 
 function play(choice) {
   if (players.length < 2) {
-    alert("Add at least two players to begin.");
+    alert("Summon at least two players first.");
     return;
   }
 
   const player = randomItem(players);
   const mode = document.getElementById("mode").value;
+
   const type = choice === "Random"
     ? randomItem(["Truth", "Dare"])
     : choice;
 
   const prompt = randomItem(challenges[mode][type]);
 
+  const result = document.getElementById("result");
+
   document.getElementById("chosen").textContent = player;
   document.getElementById("type").textContent =
     mode.toUpperCase() + " • " + type.toUpperCase();
+
   document.getElementById("challenge").textContent = prompt;
-  document.getElementById("result").style.display = "block";
+
+  result.style.display = "block";
+  result.classList.remove("reveal");
+  void result.offsetWidth;
+  result.classList.add("reveal");
+
+  result.scrollIntoView({ behavior: "smooth", block: "center" });
 }
 
 function punishment() {
   if (!players.length) {
-    alert("Add players first.");
+    alert("Summon players first.");
     return;
   }
 
   const player = document.getElementById("chosen").textContent;
 
   if (!player) {
-    alert("Start a round first.");
+    alert("Draw a card first.");
     return;
   }
 
@@ -392,10 +554,12 @@ function punishment() {
 
   document.getElementById("challenge").textContent =
     player + ": " + randomItem(punishments);
+
+  const result = document.getElementById("result");
+  result.classList.remove("reveal");
+  void result.offsetWidth;
+  result.classList.add("reveal");
 }
 </script>
 </body>
-  <div class="app-logo">
-  <img src="file_00000000aa40820ea8b55a38f2980a2a.png" alt="POTUS Logo">
-  </div>
 </html>
