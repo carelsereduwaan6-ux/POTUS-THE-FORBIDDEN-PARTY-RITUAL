@@ -157,6 +157,40 @@ function reveal(who,challenge,level='THE CARDS HAVE SPOKEN'){
 }
 
 function draw(kind){
+  const player = choosePlayer();
+
+  if (!player) {
+    alert("Summon players first!");
+    return;
+  }
+
+  let type = kind;
+
+  if (kind === "RANDOM") {
+    type = Math.random() < 0.5 ? "TRUTH" : "DARE";
+  }
+
+  let card;
+
+  if (type === "TRUTH") {
+    card = randomItem(truths);
+  } else {
+    card = randomItem(dares[selectedRealm]);
+  }
+
+  if (!card) {
+    alert("No challenges found! Check your Truth and Dare lists.");
+    return;
+  }
+
+  reveal(
+    player,
+    card,
+    selectedRealm.toUpperCase() + " · " + type
+  );
+}
+
+function draw(kind){
   const player=choosePlayer();
 
   if(!player)return;
