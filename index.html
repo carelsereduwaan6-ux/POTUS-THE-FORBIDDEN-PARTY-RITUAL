@@ -7,6 +7,73 @@
 <meta name="theme-color" content="#100b16">
 <title>POTUS - The Witch's Table</title>
 
+/* THEME DECORATIONS */
+.theme-decor {
+  position:fixed;
+  inset:0;
+  pointer-events:none;
+  overflow:hidden;
+  z-index:0;
+}
+
+.theme-decor span {
+  position:absolute;
+  font-size:25px;
+  opacity:.23;
+  animation:floatAccent 7s ease-in-out infinite;
+  filter:drop-shadow(0 0 8px var(--glow));
+}
+
+.theme-decor span:nth-child(1) {
+  top:12%;left:5%;
+}
+.theme-decor span:nth-child(2) {
+  top:28%;right:6%;
+  animation-delay:1s;
+}
+.theme-decor span:nth-child(3) {
+  top:55%;left:3%;
+  animation-delay:2s;
+}
+.theme-decor span:nth-child(4) {
+  top:73%;right:5%;
+  animation-delay:3s;
+}
+.theme-decor span:nth-child(5) {
+  top:90%;left:15%;
+  animation-delay:4s;
+}
+
+@keyframes floatAccent {
+  0%,100% {
+    transform:translateY(0) rotate(0deg);
+  }
+  50% {
+    transform:translateY(-18px) rotate(12deg);
+  }
+}
+
+body > *:not(.theme-decor) {
+  position:relative;
+  z-index:1;
+}
+
+.panel {
+  position:relative;
+  overflow:hidden;
+}
+
+.panel::before {
+  content:"";
+  position:absolute;
+  top:0;
+  left:15%;
+  width:70%;
+  height:1px;
+  background:var(--accent);
+  opacity:.45;
+}
+  
 <style>
 *{box-sizing:border-box}
 
