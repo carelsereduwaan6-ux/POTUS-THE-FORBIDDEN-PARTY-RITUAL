@@ -8,67 +8,102 @@
 <title>POTUS - The Witch's Table</title>
 
 <style>
-* { box-sizing:border-box; }
+*{box-sizing:border-box}
 
-body {
+:root{
+  --bg:#100b16;
+  --panel:#1d1425;
+  --accent:#c49bd5;
+  --glow:#a45bb9;
+  --button:#52315f;
+  --text:#f6eafa;
+}
+
+body{
   margin:0;
   min-height:100vh;
-  background:
-    radial-gradient(ellipse at top,#38213e 0%,#17101e 48%,#08070b 100%);
-  color:#eee4f1;
+  padding:20px 14px 40px;
+  background:radial-gradient(circle at top,#38213e,var(--bg) 70%);
+  color:var(--text);
   font-family:Georgia,serif;
   text-align:center;
-  padding:20px 14px 40px;
+  transition:background .5s,color .5s;
 }
 
-h1 {
-  font-size:48px;
-  letter-spacing:9px;
-  margin:15px 0 0;
-  color:#e5c5ef;
-  text-shadow:0 0 18px #b66bcb;
+body.theme-luxury{
+  --bg:#100d08;--panel:#211b10;
+  --accent:#e5c36e;--glow:#c99b38;--button:#60491d;
+}
+body.theme-street{
+  --bg:#09131c;--panel:#102434;
+  --accent:#43d8ff;--glow:#159cc9;--button:#124c69;
+}
+body.theme-savage{
+  --bg:#18070c;--panel:#2b0d16;
+  --accent:#ff667c;--glow:#e22d4e;--button:#742034;
+}
+body.theme-love{
+  --bg:#240d19;--panel:#391426;
+  --accent:#ffb4ce;--glow:#ed6699;--button:#8a3156;
+}
+body.theme-adult{
+  --bg:#170d27;--panel:#29163e;
+  --accent:#d7a5ff;--glow:#a65bdf;--button:#583078;
+}
+body.theme-punishment{
+  --bg:#08070b;--panel:#19131e;
+  --accent:#bd83d5;--glow:#8c36a9;--button:#482151;
 }
 
-.subtitle {
+h1{
+  font-size:45px;
+  letter-spacing:8px;
+  margin:10px 0 0;
+  color:var(--accent);
+  text-shadow:0 0 18px var(--glow);
+}
+
+.subtitle{
   letter-spacing:4px;
   font-size:12px;
-  color:#c49bcf;
+  color:var(--accent);
   margin:8px 0 25px;
 }
 
-.panel {
-  max-width:540px;
-  margin:15px auto;
+.panel{
+  max-width:560px;
+  margin:16px auto;
   padding:18px;
-  background:rgba(15,10,20,.85);
-  border:1px solid #775181;
+  background:var(--panel);
+  border:1px solid var(--accent);
   border-radius:15px;
-  box-shadow:0 0 20px #000;
+  box-shadow:0 0 20px #0008;
+  transition:background .5s,border .5s;
 }
 
-h2 {
-  color:#d9a8e9;
+h2{
+  color:var(--accent);
   font-size:18px;
   letter-spacing:2px;
 }
 
-input {
+input{
   width:100%;
   padding:13px;
   border-radius:8px;
-  border:1px solid #91699d;
-  background:#1b1421;
+  border:1px solid var(--accent);
+  background:#100b16;
   color:white;
   font-size:16px;
   margin:8px 0;
 }
 
-button {
-  padding:12px 16px;
+button{
+  padding:12px 15px;
   margin:5px;
-  border:1px solid #a77bb5;
+  border:1px solid var(--accent);
   border-radius:9px;
-  background:linear-gradient(145deg,#51315d,#24172d);
+  background:var(--button);
   color:white;
   font-size:14px;
   font-family:Georgia,serif;
@@ -76,21 +111,15 @@ button {
   transition:.2s;
 }
 
-button:active {
-  transform:scale(.95);
+button:active{transform:scale(.95)}
+button:hover{box-shadow:0 0 13px var(--glow)}
+
+.selected{
+  outline:2px solid var(--accent);
+  box-shadow:0 0 15px var(--glow);
 }
 
-button:hover {
-  box-shadow:0 0 12px #c17bd7;
-}
-
-.selected {
-  background:linear-gradient(145deg,#a05eb4,#53345e);
-  border-color:#f1c7ff;
-  box-shadow:0 0 12px #a75ac0;
-}
-
-.players {
+.players{
   display:flex;
   flex-wrap:wrap;
   justify-content:center;
@@ -98,491 +127,446 @@ button:hover {
   margin-top:12px;
 }
 
-.player {
-  background:#38263f;
-  border:1px solid #a477b1;
+.player{
+  background:#ffffff16;
+  border:1px solid var(--accent);
   padding:7px 12px;
   border-radius:20px;
   font-size:13px;
 }
 
-.realm-buttons {
-  display:flex;
-  flex-wrap:wrap;
-  justify-content:center;
-}
-
-.card-scene {
-  perspective:1000px;
-  width:260px;
-  height:370px;
-  margin:25px auto;
-}
-
-.card {
-  width:100%;
-  height:100%;
-  position:relative;
-  transform-style:preserve-3d;
-  transition:transform .85s cubic-bezier(.2,.7,.2,1);
-}
-
-.card.flipped {
-  transform:rotateY(180deg);
-}
-
-.card-face {
-  position:absolute;
-  inset:0;
-  backface-visibility:hidden;
-  border-radius:17px;
-  border:3px solid #c3a0cb;
-  box-shadow:0 0 25px #a35bb6;
-  display:flex;
-  flex-direction:column;
-  justify-content:center;
-  align-items:center;
-  padding:20px;
-}
-
-.card-front {
-  background:
-    repeating-linear-gradient(45deg,#25172c,#25172c 8px,#302039 8px,#302039 16px);
-}
-
-.card-back {
-  transform:rotateY(180deg);
-  background:radial-gradient(circle,#51365c,#130e19 80%);
-}
-
-.card-symbol {
-  font-size:75px;
-  color:#e2c0ed;
-  text-shadow:0 0 20px #b46dc9;
-}
-
-.card-front h2 {
-  font-size:25px;
-  letter-spacing:4px;
-}
-
-.card-back h3 {
-  color:#e3b7f0;
-  letter-spacing:2px;
-  font-size:17px;
-  margin:5px;
-}
-
-.card-back .who {
-  color:#fff;
-  font-size:22px;
-  margin:12px 0;
-}
-
-.card-back .challenge {
-  font-size:17px;
-  line-height:1.5;
-  color:#f4e8f7;
-}
-
-.card-back .level {
-  font-size:12px;
-  color:#d4a5df;
-  margin-top:18px;
-}
-
-.draw-buttons {
+.realm-buttons,.draw-buttons{
   display:flex;
   flex-wrap:wrap;
   justify-content:center;
   gap:5px;
 }
 
-.draw-buttons button {
+.draw-buttons button{
   min-width:105px;
-  font-size:16px;
   padding:15px 12px;
+  font-size:16px;
 }
 
-.truth-btn { background:linear-gradient(145deg,#28566a,#142d3a); }
-.dare-btn { background:linear-gradient(145deg,#873a48,#401a29); }
-.random-btn { background:linear-gradient(145deg,#74522c,#392817); }
-.punish-btn { background:linear-gradient(145deg,#751f35,#250b15); }
+.truth-btn{background:#24566a}
+.dare-btn{background:#812c42}
+.random-btn{background:#725025}
+.punish-btn{background:#601b32}
 
-.message {
-  color:#d9b5e4;
+.challenge-display{
+  min-height:280px;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+  margin:20px 0;
+  padding:24px 17px;
+  border:2px solid var(--accent);
+  border-radius:18px;
+  background:linear-gradient(145deg,#ffffff12,#00000025);
+  box-shadow:0 0 24px var(--glow);
+}
+
+.challenge-display.show{
+  animation:reveal .65s ease;
+}
+
+@keyframes reveal{
+  0%{opacity:0;transform:translateY(18px) scale(.96)}
+  100%{opacity:1;transform:translateY(0) scale(1)}
+}
+
+.symbol{
+  font-size:52px;
+  color:var(--accent);
+  text-shadow:0 0 20px var(--glow);
+  margin-bottom:10px;
+}
+
+#resultType{
+  font-size:15px;
+  letter-spacing:3px;
+  color:var(--accent);
+}
+
+#resultWho{
+  font-size:25px;
+  margin:15px 0;
+}
+
+#resultChallenge{
+  font-size:19px;
+  line-height:1.6;
+  max-width:440px;
+}
+
+#resultLevel{
+  font-size:12px;
+  letter-spacing:2px;
+  color:var(--accent);
+  margin-top:20px;
+}
+
+.message{
   min-height:25px;
+  color:var(--accent);
   font-size:14px;
-  margin:10px;
 }
 
-.small {
+.small{
   font-size:12px;
   line-height:1.6;
-  color:#b9a8c0;
+  opacity:.8;
 }
 
-footer {
+footer{
   margin-top:30px;
-  color:#846b8d;
+  color:var(--accent);
   font-size:12px;
 }
 </style>
 </head>
 
-<body>
+<body class="theme-luxury">
 
 <h1>POTUS</h1>
 <div class="subtitle">THE WITCH'S TABLE</div>
 
 <div class="panel">
-  <h2>✦ SUMMON YOUR PLAYERS ✦</h2>
-
-  <input id="playerInput"
-    placeholder="Enter player names, separated by commas">
-
-  <button onclick="addPlayers()">ADD PLAYERS</button>
-  <button onclick="clearPlayers()">CLEAR PLAYERS</button>
-
-  <div class="players" id="playerList"></div>
-  <p class="small" id="playerCount">No players summoned.</p>
+<h2>✦ SUMMON YOUR PLAYERS ✦</h2>
+<input id="playerInput"
+placeholder="Enter names separated by commas">
+<button onclick="addPlayers()">ADD PLAYERS</button>
+<button onclick="clearPlayers()">CLEAR PLAYERS</button>
+<div class="players" id="playerList"></div>
+<p class="small" id="playerCount">No players summoned.</p>
 </div>
 
 <div class="panel">
-  <h2>✦ CHOOSE YOUR REALM ✦</h2>
-
-  <div class="realm-buttons">
-    <button class="selected" onclick="selectRealm('Luxury',this)">♛ LUXURY</button>
-    <button onclick="selectRealm('Street',this)">♠ STREET</button>
-    <button onclick="selectRealm('Savage',this)">☠ SAVAGE</button>
-    <button onclick="selectRealm('Couples',this)">♥ COUPLES</button>
-    <button onclick="selectRealm('Adult Humour',this)">🍷 ADULT HUMOUR</button>
-  </div>
-
-  <p class="small" id="realmDisplay">Current realm: LUXURY</p>
+<h2>✦ CHOOSE YOUR WORLD ✦</h2>
+<div class="realm-buttons">
+<button class="selected" onclick="selectRealm('Luxury',this)">♛ LUXURY</button>
+<button onclick="selectRealm('Street',this)">♠ STREET</button>
+<button onclick="selectRealm('Savage',this)">☠ SAVAGE</button>
+<button onclick="selectRealm('Love',this)">♥ LOVE</button>
+<button onclick="selectRealm('Adult Humour',this)">🍷 ADULT HUMOUR</button>
+</div>
+<p class="small" id="realmDisplay">CURRENT WORLD: LUXURY</p>
 </div>
 
 <div class="panel">
-  <h2>✦ THE CARD CHAMBER ✦</h2>
+<h2>✦ THE CHALLENGE CHAMBER ✦</h2>
 
-  <div class="card-scene">
-    <div class="card" id="gameCard">
+<div class="challenge-display" id="challengeDisplay">
+<div class="symbol" id="resultSymbol">☠</div>
+<div id="resultType">THE WITCH IS WATCHING</div>
+<div id="resultWho">YOUR FATE AWAITS</div>
+<div id="resultChallenge">
+Summon your players, choose a world and draw your fate.
+</div>
+<div id="resultLevel">✦ POTUS ✦</div>
+</div>
 
-      <div class="card-face card-front">
-        <div class="card-symbol">☠</div>
-        <h2>POTUS</h2>
-        <p>THE WITCH'S TABLE</p>
-        <p class="small">Draw your fate...</p>
-      </div>
+<div class="draw-buttons">
+<button class="truth-btn" onclick="draw('TRUTH')">TRUTH</button>
+<button class="dare-btn" onclick="draw('DARE')">DARE</button>
+<button class="random-btn" onclick="draw('RANDOM')">RANDOM</button>
+</div>
 
-      <div class="card-face card-back">
-        <h3 id="resultType">THE WITCH IS WATCHING</h3>
-        <div class="who" id="resultWho">YOUR FATE AWAITS</div>
-        <div class="challenge" id="resultChallenge">
-          Add players and draw a card.
-        </div>
-        <div class="level" id="resultLevel">✦ POTUS ✦</div>
-      </div>
-
-    </div>
-  </div>
-
-  <div class="draw-buttons">
-    <button class="truth-btn" onclick="draw('TRUTH')">TRUTH</button>
-    <button class="dare-btn" onclick="draw('DARE')">DARE</button>
-    <button class="random-btn" onclick="draw('RANDOM')">RANDOM</button>
-  </div>
-
-  <p class="message" id="gameMessage">
-    The cards are waiting...
-  </p>
+<p class="message" id="gameMessage">The challenge awaits...</p>
 </div>
 
 <div class="panel">
-  <h2>☠ THE PUNISHMENT CHAMBER ☠</h2>
-  <p class="small">For those who refuse their fate!</p>
-  <button class="punish-btn" onclick="punishment()">
-    DRAW PUNISHMENT
-  </button>
+<h2>☠ THE PUNISHMENT CHAMBER ☠</h2>
+<p class="small">Refuse a challenge? Face your punishment!</p>
+<button class="punish-btn" onclick="punishment()">DRAW PUNISHMENT</button>
 </div>
 
 <div class="panel">
-  <h2>✦ THE ANCIENT RULES ✦</h2>
-  <p class="small">
-    1. Add all players before beginning.<br>
-    2. Choose your realm.<br>
-    3. Draw Truth, Dare or Random.<br>
-    4. Complete the challenge or draw a punishment.<br>
-    5. Everyone can pass on a challenge without pressure.<br>
-    6. Have fun and respect each other.
-  </p>
+<h2>✦ THE ANCIENT RULES ✦</h2>
+<p class="small">
+1. Summon your players.<br>
+2. Choose your world.<br>
+3. Draw Truth, Dare or Random.<br>
+4. Complete the challenge or draw a punishment.<br>
+5. Anyone can pass on a challenge.<br>
+6. Respect each other and have fun.
+</p>
 </div>
 
-<footer>
-  POTUS · THE WITCH'S TABLE · ENTER AT YOUR OWN RISK
-</footer>
+<footer>POTUS · THE WITCH'S TABLE</footer>
 
 <script>
+let players=[];
+let playerIndex=0;
+let selectedRealm="Luxury";
 
-let players = [];
-let playerIndex = 0;
-let selectedRealm = "Luxury";
-let lastCard = null;
-
-const truths = [
-  "What is your most embarrassing secret?",
-  "Who was your first crush?",
-  "What is the biggest lie you have ever told?",
-  "Have you ever had a secret crush on someone here?",
-  "What is your biggest guilty pleasure?",
-  "What is something you have never told your friends?",
-  "What is the strangest thing you have ever done?",
-  "What is your biggest fear?",
-  "What is your most awkward date story?",
-  "Who in this room knows you best?",
-  "What is the funniest mistake you have made?",
-  "What is one thing you wish people knew about you?",
-  "Have you ever pretended to like a gift?",
-  "What is your most ridiculous habit?",
-  "What is the boldest thing you have ever done?",
-  "What is one thing you would change about your past?",
-  "Have you ever sent a message to the wrong person?",
-  "What is your secret talent?",
-  "Who here would you trust with your biggest secret?",
-  "What is the strangest dream you remember?"
-];
-
-const dares = {
-  "Luxury": [
-    "Give everyone your most royal greeting.",
-    "Walk across the room like royalty.",
-    "Speak in a fancy accent for two rounds.",
-    "Give someone a dramatic compliment.",
-    "Pretend you are accepting an award.",
-    "Do your best luxury fashion runway walk.",
-    "Describe your dream mansion in 30 seconds.",
-    "Give a dramatic royal speech.",
-    "Strike your most glamorous photograph pose.",
-    "Act like a celebrity being interviewed."
-  ],
-
-  "Street": [
-    "Do your best dance move for 15 seconds.",
-    "Rap about the person on your left.",
-    "Imitate a famous celebrity.",
-    "Make up a street nickname for yourself.",
-    "Do your best victory celebration.",
-    "Speak in a dramatic action-movie voice.",
-    "Invent a handshake with another player.",
-    "Show your best serious face for 20 seconds.",
-    "Tell a joke without laughing.",
-    "Pretend you are a famous rapper."
-  ],
-
-  "Savage": [
-    "Roast yourself in one sentence.",
-    "Give the player opposite you a funny nickname.",
-    "Let the group choose your next dramatic pose.",
-    "Describe yourself using only three words.",
-    "Give your best evil villain laugh.",
-    "Act like you are dramatically offended.",
-    "Deliver a fake breakup speech to a chair.",
-    "Make a ridiculous confession about your socks.",
-    "Give someone a brutally honest but kind compliment.",
-    "Perform your most dramatic eye roll."
-  ],
-
-  "Couples": [
-    "Describe your ideal romantic date.",
-    "Give someone a sincere compliment.",
-    "Recreate a romantic movie scene.",
-    "Describe your perfect partner in five words.",
-    "Share your favourite relationship memory.",
-    "Give your best romantic movie speech.",
-    "Describe your dream holiday together.",
-    "Say something sweet to someone you care about.",
-    "Act out a dramatic romantic reunion.",
-    "Explain what makes someone attractive to you."
-  ],
-
-  "Adult Humour": [
-    "Tell your funniest embarrassing adult-life story.",
-    "Make a cheeky joke without using swear words.",
-    "Describe your worst flirting attempt.",
-    "Give your best terrible pickup line.",
-    "Explain your most awkward romantic moment.",
-    "Act like you are flirting with an imaginary person.",
-    "Tell the group your funniest double entendre.",
-    "Describe your ideal evening out.",
-    "Give a dramatic soap-opera kiss scene to the air.",
-    "Invent the worst dating profile ever."
-  ]
+const truths={
+Luxury:[
+"What is the most expensive thing you dream of owning?",
+"Have you ever pretended to be richer than you are?",
+"What does luxury mean to you?",
+"What is your biggest ambition?",
+"What is your dream holiday?"
+],
+Street:[
+"What is the wildest thing you have ever done?",
+"Have you ever broken a rule?",
+"What is your funniest street experience?",
+"Who is the boldest person you know?",
+"What is your biggest secret?"
+],
+Savage:[
+"What is your most embarrassing moment?",
+"Who here is the biggest drama queen?",
+"What is the worst excuse you have ever used?",
+"What is your most ridiculous habit?",
+"What is something you are afraid to admit?"
+],
+Love:[
+"Have you ever fallen in love at first sight?",
+"What is your biggest romantic fantasy?",
+"What makes you feel loved?",
+"Have you ever had a secret crush?",
+"What is your idea of a perfect date?",
+"What is the sweetest thing someone has done for you?",
+"What is your biggest relationship fear?",
+"What makes someone irresistible to you?"
+],
+"Adult Humour":[
+"What is your funniest embarrassing romantic moment?",
+"What is your worst flirting experience?",
+"Have you ever sent a cheeky message to the wrong person?",
+"What is your funniest dating story?",
+"What is your most awkward confession?"
+]
 };
 
-const punishments = [
-  "Perform a dramatic villain laugh.",
-  "Sing the chorus of a song.",
-  "Dance for 20 seconds.",
-  "Tell everyone a funny story.",
-  "Speak like a robot for two rounds.",
-  "Do your best celebrity impression.",
-  "Give everyone a compliment.",
-  "Perform a dramatic movie death scene.",
-  "Make up a poem about the group.",
-  "Do your best runway walk."
+const dares={
+Luxury:[
+"Walk like royalty across the room.",
+"Give a dramatic royal speech.",
+"Strike your most glamorous pose.",
+"Speak in a fancy accent for one round.",
+"Give someone a royal compliment.",
+"Pretend you are accepting an award.",
+"Perform a luxury fashion runway walk.",
+"Describe your dream mansion dramatically.",
+"Act like a celebrity being interviewed.",
+"Give your best royal laugh."
+],
+Street:[
+"Do your best dance move for 15 seconds.",
+"Rap about the person on your left.",
+"Invent a street nickname for yourself.",
+"Do your best victory celebration.",
+"Create a handshake with another player.",
+"Imitate a famous rapper.",
+"Walk like you own the street.",
+"Make up a short freestyle rap.",
+"Show your best serious face.",
+"Tell a joke without laughing."
+],
+Savage:[
+"Roast yourself in one sentence.",
+"Give someone a funny nickname.",
+"Do your most dramatic eye roll.",
+"Perform an evil villain laugh.",
+"Act like you are offended by an imaginary insult.",
+"Give a brutally honest but kind compliment.",
+"Do a dramatic movie death scene.",
+"Describe yourself using three savage words.",
+"Make the group laugh in 20 seconds.",
+"Deliver a dramatic breakup speech to a chair."
+],
+Love:[
+"Give someone a sincere romantic compliment.",
+"Recreate a romantic movie scene.",
+"Describe your perfect date.",
+"Say something sweet to someone you care about.",
+"Give your best romantic movie speech.",
+"Sing a romantic song chorus.",
+"Describe your dream partner in five words.",
+"Give an imaginary person a romantic proposal.",
+"Share your favourite love song.",
+"Perform a dramatic romantic reunion."
+],
+"Adult Humour":[
+"Give your worst pickup line.",
+"Act like you are flirting with an imaginary person.",
+"Tell a funny embarrassing dating story.",
+"Invent the worst dating profile ever.",
+"Make a cheeky joke without swearing.",
+"Describe your worst flirting attempt.",
+"Perform a dramatic soap-opera scene.",
+"Tell the group your funniest double entendre.",
+"Give your best exaggerated wink.",
+"Describe your ideal evening out."
+]
+};
+
+const punishments=[
+"Perform a dramatic villain laugh.",
+"Sing the chorus of a song.",
+"Dance for 20 seconds.",
+"Tell everyone a funny story.",
+"Speak like a robot for two rounds.",
+"Do your best celebrity impression.",
+"Give everyone a compliment.",
+"Perform a dramatic movie death scene.",
+"Make up a poem about the group.",
+"Do your best runway walk."
 ];
 
-function randomItem(array) {
-  if (!Array.isArray(array) || array.length === 0) return null;
-  return array[Math.floor(Math.random() * array.length)];
+const themes={
+Luxury:{className:"theme-luxury",symbol:"♛",name:"THE GOLDEN KINGDOM"},
+Street:{className:"theme-street",symbol:"♠",name:"THE STREETS"},
+Savage:{className:"theme-savage",symbol:"☠",name:"THE SAVAGE REALM"},
+Love:{className:"theme-love",symbol:"♥",name:"THE LOVE SANCTUARY"},
+"Adult Humour":{className:"theme-adult",symbol:"🍷",name:"THE MIDNIGHT LOUNGE"}
+};
+
+function randomItem(list){
+if(!Array.isArray(list)||list.length===0)return null;
+return list[Math.floor(Math.random()*list.length)];
 }
 
-function addPlayers() {
-  const input = document.getElementById("playerInput");
-  const names = input.value.split(",")
-    .map(name => name.trim())
-    .filter(name => name.length > 0);
-
-  if (names.length === 0) {
-    alert("Please enter at least one player name.");
-    return;
-  }
-
-  names.forEach(name => {
-    if (!players.some(p => p.toLowerCase() === name.toLowerCase())) {
-      players.push(name);
-    }
-  });
-
-  input.value = "";
-  playerIndex = 0;
-  updatePlayers();
+function addPlayers(){
+const input=document.getElementById("playerInput");
+const names=input.value.split(",").map(n=>n.trim()).filter(Boolean);
+if(!names.length){
+alert("Enter at least one player name!");
+return;
+}
+names.forEach(name=>{
+if(!players.some(p=>p.toLowerCase()===name.toLowerCase())){
+players.push(name);
+}
+});
+input.value="";
+playerIndex=0;
+updatePlayers();
 }
 
-function updatePlayers() {
-  const list = document.getElementById("playerList");
-  list.innerHTML = "";
-
-  players.forEach(name => {
-    const tag = document.createElement("span");
-    tag.className = "player";
-    tag.textContent = name;
-    list.appendChild(tag);
-  });
-
-  document.getElementById("playerCount").textContent =
-    players.length + (players.length === 1 ? " player summoned." : " players summoned.");
+function updatePlayers(){
+const list=document.getElementById("playerList");
+list.innerHTML="";
+players.forEach(name=>{
+const tag=document.createElement("span");
+tag.className="player";
+tag.textContent=name;
+list.appendChild(tag);
+});
+document.getElementById("playerCount").textContent=
+players.length+" player(s) summoned.";
 }
 
-function clearPlayers() {
-  players = [];
-  playerIndex = 0;
-  updatePlayers();
-  document.getElementById("gameMessage").textContent =
-    "All players have left the table.";
+function clearPlayers(){
+players=[];
+playerIndex=0;
+updatePlayers();
+document.getElementById("gameMessage").textContent="The table is empty.";
 }
 
-function choosePlayer() {
-  if (players.length === 0) return null;
-
-  const player = players[playerIndex % players.length];
-  playerIndex++;
-
-  return player;
+function choosePlayer(){
+if(!players.length)return null;
+const player=players[playerIndex%players.length];
+playerIndex++;
+return player;
 }
 
-function selectRealm(realm, button) {
-  selectedRealm = realm;
+function selectRealm(realm,button){
+selectedRealm=realm;
+document.body.className=themes[realm].className;
 
-  document.querySelectorAll(".realm-buttons button")
-    .forEach(b => b.classList.remove("selected"));
+document.querySelectorAll(".realm-buttons button")
+.forEach(b=>b.classList.remove("selected"));
+button.classList.add("selected");
 
-  button.classList.add("selected");
+document.getElementById("realmDisplay").textContent=
+"CURRENT WORLD: "+realm.toUpperCase();
 
-  document.getElementById("realmDisplay").textContent =
-    "Current realm: " + realm.toUpperCase();
+document.getElementById("resultSymbol").textContent=
+themes[realm].symbol;
 
-  document.getElementById("gameMessage").textContent =
-    "You have entered the " + realm + " realm.";
+document.getElementById("resultType").textContent=
+themes[realm].name;
+
+document.getElementById("resultWho").textContent=
+"YOUR FATE AWAITS";
+
+document.getElementById("resultChallenge").textContent=
+"Choose Truth, Dare or Random to begin.";
+
+document.getElementById("resultLevel").textContent=
+"✦ "+realm.toUpperCase()+" ✦";
+
+document.getElementById("gameMessage").textContent=
+"You have entered "+realm+".";
 }
 
-function reveal(player, challenge, label) {
-  if (!challenge) {
-    alert("No challenge was found!");
-    return;
-  }
-
-  const card = document.getElementById("gameCard");
-
-  card.classList.remove("flipped");
-
-  document.getElementById("resultType").textContent = label;
-  document.getElementById("resultWho").textContent = player;
-  document.getElementById("resultChallenge").textContent = challenge;
-  document.getElementById("resultLevel").textContent =
-    "✦ YOUR FATE HAS BEEN REVEALED ✦";
-
-  void card.offsetWidth;
-
-  card.classList.add("flipped");
-
-  document.getElementById("gameMessage").textContent =
-    player + ", the Witch has chosen you!";
+function reveal(player,challenge,type){
+if(!challenge){
+alert("No challenge found!");
+return;
 }
 
-function draw(kind) {
-  if (players.length === 0) {
-    alert("Summon players first!");
-    return;
-  }
+const display=document.getElementById("challengeDisplay");
+display.classList.remove("show");
 
-  let type = kind;
+document.getElementById("resultType").textContent=type;
+document.getElementById("resultWho").textContent=player;
+document.getElementById("resultChallenge").textContent=challenge;
+document.getElementById("resultLevel").textContent=
+"✦ "+selectedRealm.toUpperCase()+" ✦";
 
-  if (kind === "RANDOM") {
-    type = Math.random() < 0.5 ? "TRUTH" : "DARE";
-  }
+void display.offsetWidth;
+display.classList.add("show");
 
-  let challenge;
-
-  if (type === "TRUTH") {
-    challenge = randomItem(truths);
-  } else {
-    challenge = randomItem(dares[selectedRealm]);
-  }
-
-  if (!challenge) {
-    alert("No challenge found. Please check the challenge list.");
-    return;
-  }
-
-  const player = choosePlayer();
-
-  reveal(
-    player,
-    challenge,
-    selectedRealm.toUpperCase() + " · " + type
-  );
+document.getElementById("gameMessage").textContent=
+player+", the Witch has chosen you!";
 }
 
-function punishment() {
-  if (players.length === 0) {
-    alert("Summon players first!");
-    return;
-  }
-
-  const player = choosePlayer();
-  const challenge = randomItem(punishments);
-
-  reveal(
-    player,
-    challenge,
-    "☠ THE PUNISHMENT CHAMBER ☠"
-  );
-
-  document.getElementById("gameMessage").textContent =
-    player + " has entered the Punishment Chamber!";
+function draw(kind){
+if(!players.length){
+alert("Summon players first!");
+return;
 }
 
+let type=kind;
+if(kind==="RANDOM"){
+type=Math.random()<0.5?"TRUTH":"DARE";
+}
+
+const list=type==="TRUTH"?truths[selectedRealm]:dares[selectedRealm];
+const challenge=randomItem(list);
+
+if(!challenge){
+alert("The challenge list is empty. Please check the game data.");
+return;
+}
+
+const player=choosePlayer();
+reveal(player,challenge,selectedRealm.toUpperCase()+" · "+type);
+}
+
+function punishment(){
+if(!players.length){
+alert("Summon players first!");
+return;
+}
+
+const player=choosePlayer();
+const challenge=randomItem(punishments);
+
+document.body.className="theme-punishment";
+reveal(player,challenge,"☠ THE PUNISHMENT CHAMBER ☠");
+document.getElementById("resultSymbol").textContent="☠";
+document.getElementById("resultLevel").textContent=
+"✦ YOUR PUNISHMENT ✦";
+document.getElementById("gameMessage").textContent=
+player+" has entered the Punishment Chamber!";
+}
 </script>
 
 </body>
